@@ -20,7 +20,7 @@ export function Plate({ placa, size = "md" }: { placa: string; size?: "sm" | "md
       >
         BRASIL
       </span>
-      <span className={`${s.text} text-center font-[family-name:var(--font-plate)] font-semibold tracking-[0.04em]`}>
+      <span className={`${s.text} overflow-hidden text-center whitespace-nowrap font-[family-name:var(--font-plate)] font-semibold tracking-[0.04em]`}>
         {displayPlaca(placa || "-------")}
       </span>
     </span>

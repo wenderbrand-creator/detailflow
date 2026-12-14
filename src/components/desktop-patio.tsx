@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, ChevronRight, Clock, Plus, Search, X } from "lucide-react";
 import { STAGES, type Status } from "@/lib/config";
-import { daysBetween, displayPlaca, firstName, normalizePlaca, relativeDay, waLink } from "@/lib/format";
+import { daysBetween, displayPlaca, normalizePlaca, relativeDay, waLink } from "@/lib/format";
 import { mensagemEtapa } from "@/lib/whatsapp";
 import type { OrdemServico } from "@/lib/types";
 import { Avatar } from "./avatar";
@@ -197,11 +197,11 @@ export function DesktopPatio({
                 <button
                   key={o.id}
                   onClick={() => setTileSel(i)}
-                  className={`press flex w-[118px] shrink-0 flex-col justify-between rounded-t-[22px] px-3.5 pt-3.5 pb-4 text-left transition-[height,background-color] duration-300 ease-[var(--ease-out)] ${
+                  className={`press flex w-[104px] shrink-0 flex-col justify-between rounded-t-[22px] px-3.5 pt-3.5 pb-4 text-left transition-[height,background-color] duration-300 ease-[var(--ease-out)] ${
                     on ? "h-[104px] bg-amber text-amber-ink" : "h-[84px] bg-white/[0.06] text-ink hover:bg-white/10"
                   }`}
                 >
-                  <span className="font-[family-name:var(--font-plate)] text-[19px] leading-none font-semibold tracking-[0.04em]">
+                  <span className="font-[family-name:var(--font-plate)] text-[18px] leading-none font-semibold tracking-[0.03em] whitespace-nowrap">
                     {displayPlaca(o.veiculos?.placa ?? "")}
                   </span>
                   <span className={`truncate text-[12px] ${on ? "text-amber-ink/75" : "text-meta"}`}>
@@ -216,9 +216,10 @@ export function DesktopPatio({
                 href={waLink(tile.veiculos!.clientes.telefone_whatsapp, mensagemEtapa(tile))}
                 target="_blank"
                 rel="noreferrer"
+                title={`Avisar ${tile.veiculos?.clientes?.nome}`}
                 className="press mb-4 ml-auto flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#f3f2ee] px-5 text-[14px] font-semibold text-[#15130f] hover:bg-white"
               >
-                <WhatsAppIcon size={17} className="text-[#1aa851]" /> Avisar {firstName(tile.veiculos?.clientes?.nome.replace(/\[.*?\]\s*/, ""))}
+                <WhatsAppIcon size={17} className="text-[#1aa851]" /> Avisar
               </a>
             )}
           </div>
