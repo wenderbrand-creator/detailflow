@@ -37,7 +37,7 @@ export function mensagemEtapa(os: OrdemServico, origin?: string): string {
     }
     case "pronto":
       return [
-        `Olá, ${nome}! O ${carro(os)} está pronto para retirada. ✨`,
+        `Olá, ${nome}! O ${carro(os)} está pronto para retirada.`,
         `Serviços: ${servicosTexto(os)}.`,
         `Valor total: ${brl(os.valor_total)}.`,
         `Estamos te esperando na ${SHOP.nome}.`,
