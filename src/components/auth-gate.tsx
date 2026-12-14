@@ -32,12 +32,22 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
 
     sb.auth.getSession().then(({ data }) => check(data.session));
     const { data: sub } = sb.auth.onAuthStateChange((event, s) => {
-      if (event === "SIGNED_OUT") router.replace("/login");
-      else if (s) setSession(s);
+      if (event === "SIGNED_OUT" || !s) router.replace("/login");
+      else setSession(s);
     });
+    // se a sessão sumiu (saiu em outra aba, expirou), volta pro login em vez de mostrar tela vazia
+    const recheck = () =>
+      sb.auth.getSession().then(({ data }) => {
+        if (!data.session) router.replace("/login");
+      });
+    const onVis = () => document.visibilityState === "visible" && recheck();
+    window.addEventListener("focus", recheck);
+    document.addEventListener("visibilitychange", onVis);
     return () => {
       alive = false;
       sub.subscription.unsubscribe();
+      window.removeEventListener("focus", recheck);
+      document.removeEventListener("visibilitychange", onVis);
     };
   }, [router]);
 

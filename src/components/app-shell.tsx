@@ -25,6 +25,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   // pílula âmbar que desliza até a aba ativa
   const navRef = useRef<HTMLElement>(null);
+  const [menu, setMenu] = useState(false);
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   useLayoutEffect(() => {
     const el = navRef.current?.querySelector<HTMLElement>("[data-on='true']");
@@ -86,20 +87,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Bell size={19} strokeWidth={1.7} />
             {retornos > 0 && <span className="absolute top-3 right-3.5 h-2 w-2 rounded-full bg-amber"><span className="absolute inset-0 animate-ping rounded-full bg-amber/70 motion-reduce:hidden" /></span>}
           </Link>
-          <button
-            onClick={signOut}
-            className="pill-dark lift flex h-12 w-12 items-center justify-center rounded-full text-muted hover:text-ink"
-            aria-label="Sair"
-            title="Sair"
-          >
-            <LogOut size={18} strokeWidth={1.7} />
-          </button>
-          <span
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-amber text-[17px] font-bold text-amber-ink"
-            title={email}
-          >
-            {inicial}
-          </span>
+          <div className="relative">
+            <button
+              onClick={() => setMenu((m) => !m)}
+              aria-expanded={menu}
+              className="lift flex h-12 w-12 items-center justify-center rounded-full bg-amber text-[17px] font-bold text-amber-ink"
+              title={email}
+            >
+              {inicial}
+            </button>
+            {menu && (
+              <>
+                <button className="fixed inset-0 z-40 cursor-default" onClick={() => setMenu(false)} aria-label="Fechar menu" />
+                <div className="anim-rise absolute top-[calc(100%+10px)] right-0 z-50 w-[260px] rounded-[22px] bg-[#1d1b19] p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)]">
+                  <p className="truncate px-3 pt-2 pb-3 text-[13px] text-meta">{email}</p>
+                  <button
+                    onClick={signOut}
+                    className="flex h-11 w-full items-center gap-2.5 rounded-2xl px-3 text-[14px] font-semibold hover:bg-white/[0.06]"
+                  >
+                    <LogOut size={17} className="text-muted" /> Sair da conta
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </header>
 

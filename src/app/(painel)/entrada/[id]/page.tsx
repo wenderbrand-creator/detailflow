@@ -22,6 +22,7 @@ import { Plate } from "@/components/plate";
 import { PhotoPicker, type FotoItem } from "@/components/photo-picker";
 import { SignaturePad, type SignatureHandle } from "@/components/signature-pad";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import { DateTimePicker } from "@/components/date-time-picker";
 
 type Modo = "entrada" | "agendar";
 
@@ -37,6 +38,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
   const editId = id === "nova" ? null : id;
 
   const [catalogo, setCatalogo] = useState<Servico[]>([]);
+  const [catStatus, setCatStatus] = useState<"loading" | "ok" | "vazio" | "erro">("loading");
   const [loadingOs, setLoadingOs] = useState(!!editId);
   const [osOriginal, setOsOriginal] = useState<OrdemServico | null>(null);
 
@@ -82,7 +84,11 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
       .select("*")
       .eq("ativo", true)
       .order("ordem")
-      .then(({ data }) => setCatalogo((data ?? []) as Servico[]));
+      .then(({ data, error }) => {
+        if (error) return setCatStatus("erro");
+        setCatalogo((data ?? []) as Servico[]);
+        setCatStatus(data?.length ? "ok" : "vazio");
+      });
   }, []);
 
   // modo edição / completar vistoria de um agendamento
@@ -417,11 +423,20 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
 
           {/* Serviços */}
           <Section title="Serviços" aside={<span className="tnum text-[15px] font-semibold text-amber">{brl(total)}</span>}>
-            {catalogo.length === 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-[60px] w-[150px] animate-pulse rounded-2xl bg-surface" />
+            {catStatus === "loading" ? (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
+                {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+                  <div key={i} className="h-[64px] animate-pulse rounded-2xl bg-white/[0.06]" />
                 ))}
+              </div>
+            ) : catStatus !== "ok" ? (
+              <div className="hatch-dark rounded-2xl px-5 py-6 text-[14px] text-muted">
+                {catStatus === "erro"
+                  ? "Não consegui carregar os serviços. Confira a internet e recarregue a página."
+                  : "Nenhum serviço disponível. Se você acabou de entrar, saia e entre de novo; senão, cadastre os serviços na aba Serviços."}{" "}
+                <Link href="/servicos" className="font-semibold text-amber">
+                  Abrir Serviços
+                </Link>
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
@@ -450,14 +465,8 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
           {/* Datas */}
           <Section title="Prazos">
             <div className="grid gap-2 sm:grid-cols-2">
-              {modo === "agendar" && (
-                <Field label="Agendado para">
-                  <input type="datetime-local" className="field tnum" value={agendadoPara} onChange={(e) => setAgendadoPara(e.target.value)} />
-                </Field>
-              )}
-              <Field label="Previsão de entrega">
-                <input type="datetime-local" className="field tnum" value={previsao} onChange={(e) => setPrevisao(e.target.value)} />
-              </Field>
+              {modo === "agendar" && <DateTimePicker label="Agendado para" value={agendadoPara} onChange={setAgendadoPara} />}
+              <DateTimePicker label="Previsão de entrega" value={previsao} onChange={setPrevisao} />
             </div>
             <p className="mt-4 mb-2 text-[13px] text-muted">Chamar para manutenção depois de</p>
             <div className="grid grid-cols-4 gap-1.5">
