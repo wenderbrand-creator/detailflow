@@ -7,6 +7,7 @@ import type { Status } from "./config";
 export function useBoard() {
   const [items, setItems] = useState<OrdemServico[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [thumbs, setThumbs] = useState<Record<string, string>>({});
   const pending = useRef(0);
 
   const load = useCallback(async () => {
@@ -19,6 +20,20 @@ export function useBoard() {
     else {
       setError(null);
       if (pending.current === 0) setItems((data ?? []) as OrdemServico[]);
+      const ids = (data ?? []).map((o) => o.id);
+      if (ids.length) {
+        const { data: fotos } = await supabase()
+          .from("vistoria_fotos")
+          .select("os_id, foto_url, legenda, created_at")
+          .in("os_id", ids)
+          .order("created_at");
+        const m: Record<string, string> = {};
+        for (const f of fotos ?? []) {
+          // prefere a foto de frente
+          if (!m[f.os_id] || f.legenda === "Frente") m[f.os_id] = f.foto_url;
+        }
+        setThumbs(m);
+      }
     }
   }, []);
 
@@ -60,5 +75,5 @@ export function useBoard() {
     [load]
   );
 
-  return { items, error, reload: load, move };
+  return { items, error, thumbs, reload: load, move };
 }

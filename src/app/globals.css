@@ -22,7 +22,7 @@
   --color-ok: #8fd694;
   --color-wa: #25d366;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-plate: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -41,6 +41,7 @@ body {
 
 body {
   font-family: var(--font-sans);
+  font-feature-settings: "ss01";
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
@@ -175,4 +176,55 @@ textarea.field {
 }
 .safe-t {
   padding-top: env(safe-area-inset-top);
+}
+
+/* ===== Desktop: painéis grandes, estilo dashboard ===== */
+@media (min-width: 1024px) {
+  body {
+    background:
+      radial-gradient(1200px 700px at 12% -10%, #24211d 0%, transparent 60%),
+      radial-gradient(900px 600px at 100% 0%, #1b1d20 0%, transparent 55%),
+      var(--color-bg);
+    background-attachment: fixed;
+  }
+}
+
+@utility panel-glass {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 30px;
+}
+@utility panel-light {
+  background: #f3f2ee;
+  color: #15130f;
+  border-radius: 34px;
+}
+@utility pill-dark {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+/* barra listrada (tipo "progresso") */
+@utility hatch-amber {
+  background: repeating-linear-gradient(-45deg, #f5a524 0 5px, #d88a0c 5px 10px);
+}
+@utility hatch-soft {
+  background: repeating-linear-gradient(-45deg, rgba(20, 18, 15, 0.07) 0 5px, transparent 5px 10px);
+}
+@utility hatch-dark {
+  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 5px, transparent 5px 10px);
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.anim-grow {
+  transform-origin: left;
+  animation: grow-x 700ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-grow {
+    animation: none;
+  }
 }

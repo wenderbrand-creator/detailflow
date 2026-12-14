@@ -11,11 +11,12 @@ import type { OrdemServico } from "@/lib/types";
 import { OsCard } from "@/components/os-card";
 import { OsSheet } from "@/components/os-sheet";
 import { useToast } from "@/components/toast";
+import { DesktopPatio } from "@/components/desktop-patio";
 
 export default function PatioPage() {
   const router = useRouter();
   const toast = useToast();
-  const { items, error, move } = useBoard();
+  const { items, error, thumbs, move } = useBoard();
   const [openId, setOpenId] = useState<string | null>(null);
   const [tab, setTab] = useState(0);
   const [q, setQ] = useState("");
@@ -116,7 +117,12 @@ export default function PatioPage() {
             : "Tudo dentro do prazo";
 
   return (
-    <div className="flex min-h-dvh flex-col lg:h-dvh">
+    <>
+    <div className="hidden lg:block">
+      {error && <p className="mx-10 mb-4 rounded-2xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2]">Não consegui carregar o pátio: {error}</p>}
+      <DesktopPatio items={items} thumbs={thumbs} onOpen={setOpenId} onAdvance={advance} onMove={doMove} />
+    </div>
+    <div className="flex min-h-dvh flex-col lg:hidden">
       {/* Cabeçalho */}
       <header className="safe-t px-4 pt-4 lg:px-7 lg:pt-6">
         <div className="flex items-center gap-3">
@@ -250,8 +256,9 @@ export default function PatioPage() {
         })}
       </div>
 
-      {open && <OsSheet os={open} onClose={() => setOpenId(null)} onMove={(st) => doMove(open, st)} />}
     </div>
+      {open && <OsSheet os={open} onClose={() => setOpenId(null)} onMove={(st) => doMove(open, st)} />}
+    </>
   );
 }
 

@@ -321,13 +321,13 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
   const mostrarVistoria = modo === "entrada";
 
   return (
-    <div className="min-h-dvh pb-[calc(108px+env(safe-area-inset-bottom))]">
-      <header className="safe-t sticky top-0 z-30 bg-bg/95">
-        <div className="mx-auto flex h-14 max-w-[720px] items-center gap-2 px-2 lg:px-6">
+    <div className="min-h-dvh pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0">
+      <header className="safe-t sticky top-0 z-30 bg-bg/95 lg:static lg:bg-transparent">
+        <div className="mx-auto flex h-14 max-w-[720px] items-center gap-2 px-2 lg:h-24 lg:max-w-[1480px] lg:gap-4 lg:px-10">
           <Link href="/" className="press flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink" aria-label="Voltar ao pátio">
             <ArrowLeft size={22} />
           </Link>
-          <h1 className="flex-1 text-[18px] font-semibold">{titulo}</h1>
+          <h1 className="flex-1 text-[18px] font-semibold lg:text-[44px] lg:font-light lg:tracking-[-0.03em]">{titulo}</h1>
           {osOriginal && <span className="tnum pr-2 text-[13px] text-meta">OS nº {osOriginal.numero}</span>}
         </div>
       </header>
@@ -337,9 +337,10 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
           <Loader2 className="animate-spin text-meta" />
         </div>
       ) : (
-        <div className="mx-auto max-w-[720px] px-4 lg:px-6">
+        <div className="mx-auto max-w-[720px] px-4 lg:grid lg:max-w-[1480px] lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-5 lg:px-10 lg:pb-12">
+          <div className="min-w-0">
           {!editId && (
-            <div className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-surface p-1" role="tablist">
+            <div className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-surface p-1 lg:mt-0 lg:mb-4 lg:w-[360px] lg:bg-[#f3f2ee]" role="tablist">
               {(
                 [
                   ["entrada", "Carro chegou"],
@@ -351,7 +352,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                   role="tab"
                   aria-selected={modo === m}
                   onClick={() => setModo(m)}
-                  className={`press h-10 rounded-full text-[14px] font-semibold transition-colors ${modo === m ? "bg-raised-2 text-ink" : "text-meta"}`}
+                  className={`press h-10 rounded-full text-[14px] font-semibold transition-colors ${modo === m ? "bg-raised-2 text-ink lg:bg-amber lg:text-amber-ink" : "text-meta lg:text-[#5a554d]"}`}
                 >
                   {l}
                 </button>
@@ -538,12 +539,29 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
             </>
           )}
 
-          {erro && <p className="anim-rise mt-6 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2]">{erro}</p>}
+          {erro && <p className="anim-rise mt-6 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2] lg:hidden">{erro}</p>}
+          </div>
+          <Resumo
+            placa={placa}
+            modelo={modelo}
+            nome={nome}
+            itens={itensFinal}
+            total={total}
+            previsao={previsao}
+            fotos={mostrarVistoria ? fotos.length : 0}
+            assinado={mostrarVistoria && !sigEmpty}
+            pertences={mostrarVistoria ? PERTENCES.filter((p) => pertences[p.id]).length : 0}
+            erro={erro}
+            saving={saving}
+            disabled={!!saving || loadingOs}
+            onSave={salvar}
+            label={modo === "agendar" ? "Agendar" : editId ? "Salvar vistoria" : "Registrar entrada"}
+          />
         </div>
       )}
 
       {/* Barra de ação fixa */}
-      <div className="safe-b fixed inset-x-0 bottom-0 z-40 bg-bg/95 lg:left-[232px]">
+      <div className="safe-b fixed inset-x-0 bottom-0 z-40 bg-bg/95 lg:hidden">
         <div className="mx-auto flex max-w-[720px] items-center gap-3 border-t border-rule px-4 pt-3 pb-3 lg:px-6">
           <div className="min-w-0 flex-1">
             <p className="text-[12px] text-meta">
@@ -579,9 +597,9 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
 
 function Section({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <section className="mt-8">
-      <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="text-[16px] font-semibold">{title}</h2>
+    <section className="mt-8 lg:panel-glass lg:mt-4 lg:p-7 lg:first:mt-0">
+      <div className="mb-3 flex items-baseline justify-between lg:mb-5">
+        <h2 className="text-[16px] font-semibold lg:text-[19px]">{title}</h2>
         {aside}
       </div>
       {children}
@@ -647,5 +665,112 @@ function Sucesso({ os, agendado }: { os: OrdemServico; agendado: boolean }) {
         </Link>
       </div>
     </div>
+  );
+}
+
+function Resumo({
+  placa,
+  modelo,
+  nome,
+  itens,
+  total,
+  previsao,
+  fotos,
+  assinado,
+  pertences,
+  erro,
+  saving,
+  disabled,
+  onSave,
+  label,
+}: {
+  placa: string;
+  modelo: string;
+  nome: string;
+  itens: { id: string; nome: string; preco: number }[];
+  total: number;
+  previsao: string;
+  fotos: number;
+  assinado: boolean;
+  pertences: number;
+  erro: string | null;
+  saving: string | null;
+  disabled: boolean;
+  onSave: () => void;
+  label: string;
+}) {
+  const passos = [
+    { ok: placaValida(placa) && !!modelo.trim() && !!nome.trim(), t: "Carro e cliente" },
+    { ok: itens.length > 0, t: "Serviços" },
+    { ok: fotos > 0, t: fotos ? `${fotos} ${fotos === 1 ? "foto" : "fotos"}` : "Fotos" },
+    { ok: assinado, t: "Assinatura" },
+  ];
+  return (
+    <aside className="sticky top-6 hidden lg:block">
+      <div className="panel-glass overflow-hidden">
+        <div className="p-7">
+          <p className="text-[14px] text-muted">Resumo da OS</p>
+          <div className="mt-4 flex items-center gap-4">
+            <Plate placa={placa} size="md" />
+            <div className="min-w-0">
+              <p className="truncate text-[18px] font-semibold">{modelo || "Modelo"}</p>
+              <p className="truncate text-[14px] text-meta">{nome || "Cliente"}</p>
+            </div>
+          </div>
+
+          <ul className="mt-6 flex flex-col gap-2">
+            {itens.length === 0 && <li className="hatch-dark rounded-2xl px-4 py-5 text-center text-[13px] text-meta">Escolha os serviços</li>}
+            {itens.map((i) => (
+              <li key={i.id} className="anim-card flex items-center justify-between rounded-2xl bg-white/[0.05] px-4 py-3 text-[14px]">
+                <span>{i.nome}</span>
+                <span className="tnum text-muted">{brl(i.preco)}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 grid grid-cols-4 gap-1.5">
+            {passos.map((p) => (
+              <div key={p.t}>
+                <div className={`h-2 rounded-full ${p.ok ? "hatch-amber" : "bg-white/[0.07]"}`} />
+                <p className={`mt-2 text-[11.5px] leading-tight ${p.ok ? "text-ink" : "text-meta"}`}>{p.t}</p>
+              </div>
+            ))}
+          </div>
+          {pertences > 0 && <p className="mt-3 text-[13px] text-meta">{pertences} {pertences === 1 ? "item registrado" : "itens registrados"} no carro</p>}
+        </div>
+
+        <div className="bg-white/[0.04] p-7">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[13px] text-meta">Total</p>
+              <p className="tnum text-[40px] leading-none font-light tracking-[-0.03em] text-amber">
+                <span className="mr-1 text-[0.45em] text-amber/60">R$</span>
+                {total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+              </p>
+            </div>
+            {previsao && (
+              <div className="text-right">
+                <p className="text-[13px] text-meta">Entrega</p>
+                <p className="tnum text-[14px]">{new Date(previsao).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", " às")}</p>
+              </div>
+            )}
+          </div>
+          {erro && <p className="anim-rise mt-4 rounded-2xl bg-late-soft px-4 py-3 text-[13px] text-[#ffd9d2]">{erro}</p>}
+          <button
+            onClick={onSave}
+            disabled={disabled}
+            className="press mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-amber text-[15px] font-semibold text-amber-ink disabled:opacity-70"
+          >
+            {saving ? (
+              <>
+                <Loader2 size={18} className="animate-spin" /> {saving}
+              </>
+            ) : (
+              label
+            )}
+          </button>
+        </div>
+      </div>
+    </aside>
   );
 }
