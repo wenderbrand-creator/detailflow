@@ -14,11 +14,20 @@ PWA mobile-first de gestão de estética automotiva: quadro de pátio (Kanban), 
 | `/retornos` | Clientes com manutenção (30/90/180 dias) vencendo nos próximos 7 dias + atrasados. |
 | `/servicos` | Tabela de serviços, preços e prazo de retorno. |
 | `/os/[id]` | Página pública da vistoria, enviada ao cliente pelo WhatsApp. |
+| `/agenda` | Semana com os agendamentos e vagas por dia (capacidade em Configurações). |
+| `/orcamentos` | Orçamentos: envio no WhatsApp, aprovação pelo cliente e conversão em OS. |
+| `/clientes` | Ficha de cada cliente: carros, histórico, total gasto. |
+| `/financeiro` | Entradas, despesas, formas de pagamento e contas a receber. |
+| `/equipe` | Pessoas, % de comissão e comissão do mês por OS entregue. |
+| `/estoque` | Produtos, consumo por serviço (baixa automática ao iniciar a OS) e reposição. |
+| `/configuracoes` | Dados da loja, Pix, link do Google, capacidade e acessos. |
+| `/orcamento/[id]` | Página pública do orçamento, com aprovar/recusar. |
+| `/garantia/[id]` | Certificado de garantia imprimível. |
 | `/login` | Login da equipe (e-mail e senha). |
 
 ## Supabase
 
-Projeto `detailflow` (sa-east-1). Schema em `supabase/migrations/`.
+Projeto `detailflow` (sa-east-1). Schema inicial em `supabase/migrations/`; as migrações seguintes (config, financeiro, equipe, estoque, orçamentos, histórico de etapas, garantia) estão no histórico de migrações do próprio projeto no Supabase.
 
 - Só e-mails cadastrados na tabela `equipe` acessam os dados (RLS). Para liberar alguém:
   ```sql

@@ -2,9 +2,9 @@
 import { use, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Check, ClipboardCheck, ExternalLink, Loader2, UserCheck } from "lucide-react";
-import { DIAS_RETORNO, PERTENCES } from "@/lib/config";
+import { DIAS_RETORNO, FORMAS, PERTENCES } from "@/lib/config";
 import { supabase, BUCKET } from "@/lib/supabase";
-import { OS_SELECT, type OrdemServico, type Servico } from "@/lib/types";
+import { OS_SELECT, type Forma, type Funcionario, type OrdemServico, type Servico } from "@/lib/types";
 import {
   brl,
   brlShort,
@@ -74,6 +74,33 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
   const [reassinar, setReassinar] = useState(false);
 
   const [saving, setSaving] = useState<string | null>(null);
+  const [funcionarios, setFuncionarios] = useState<Funcionario[]>([]);
+  const [responsavel, setResponsavel] = useState("");
+  const [sinal, setSinal] = useState("");
+  const [sinalForma, setSinalForma] = useState<Forma>("pix");
+
+  // vindo da Agenda: ?agendar=AAAA-MM-DD
+  useEffect(() => {
+    if (editId) return;
+    const params = new URLSearchParams(window.location.search);
+    const pl = params.get("placa");
+    if (pl) setPlaca(normalizePlaca(pl));
+    const q = params.get("agendar");
+    if (q && /^\d{4}-\d{2}-\d{2}$/.test(q)) {
+      setModo("agendar");
+      setAgendadoPara(`${q}T08:00`);
+      setPrevisao(`${q}T18:00`);
+    }
+  }, [editId]);
+
+  useEffect(() => {
+    supabase()
+      .from("funcionarios")
+      .select("*")
+      .eq("ativo", true)
+      .order("nome")
+      .then(({ data }) => setFuncionarios((data ?? []) as Funcionario[]));
+  }, []);
   const [erro, setErro] = useState<string | null>(null);
   const [salva, setSalva] = useState<OrdemServico | null>(null);
 
@@ -119,6 +146,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
       setSelecionados(o.servicos_lista.map((s) => s.id));
       if (o.previsao_entrega) setPrevisao(toLocalInput(new Date(o.previsao_entrega)));
       setDiasRetorno(o.dias_retorno_manutencao ?? 0);
+      setResponsavel(o.responsavel_id ?? "");
       retornoTocado.current = true;
       setPertences(o.checklist_pertences ?? {});
       setAvarias(o.observacoes_avarias ?? "");
@@ -190,15 +218,23 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
   }, [placa, editId]);
 
   const itens = useMemo(
-    () => catalogo.filter((s) => selecionados.includes(s.id)).map((s) => ({ id: s.id, nome: s.nome, preco: Number(s.preco) })),
-    [catalogo, selecionados]
+    () =>
+      catalogo
+        .filter((s) => selecionados.includes(s.id))
+        .map((s) => {
+          // preço combinado na OS/orçamento vale mais que o da tabela
+          const combinado = osOriginal?.servicos_lista.find((x) => x.id === s.id);
+          return { id: s.id, nome: s.nome, preco: combinado ? Number(combinado.preco) : Number(s.preco) };
+        }),
+    [catalogo, selecionados, osOriginal]
   );
   // serviços que vieram da OS mas saíram do catálogo continuam valendo
   const itensFinal = useMemo(() => {
     const extras = (osOriginal?.servicos_lista ?? []).filter((s) => selecionados.includes(s.id) && !catalogo.some((c) => c.id === s.id));
     return [...itens, ...extras];
   }, [itens, osOriginal, selecionados, catalogo]);
-  const total = itensFinal.reduce((s, i) => s + i.preco, 0);
+  const descontoOS = Number(osOriginal?.desconto ?? 0);
+  const total = Math.max(0, itensFinal.reduce((s, i) => s + i.preco, 0) - descontoOS);
 
   // sugere o retorno de manutenção pelo serviço escolhido (o menor prazo)
   useEffect(() => {
@@ -265,6 +301,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
               : new Date().toISOString(),
         previsao_entrega: previsao ? new Date(previsao).toISOString() : null,
         dias_retorno_manutencao: diasRetorno || null,
+        responsavel_id: responsavel || null,
       };
       let osId = osOriginal?.id;
       if (osId) {
@@ -272,6 +309,15 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
       } else {
         const { data } = await sb.from("ordens_servico").insert(osPayload).select("id").single().throwOnError();
         osId = data!.id;
+      }
+
+      // sinal antecipado vira lançamento no financeiro
+      const valorSinal = Number(sinal.replace(",", "."));
+      if (valorSinal > 0) {
+        await sb
+          .from("lancamentos")
+          .insert({ tipo: "entrada", categoria: "sinal", descricao: `Sinal OS · ${normalizePlaca(placa)}`, valor: valorSinal, forma: sinalForma, os_id: osId })
+          .throwOnError();
       }
 
       // fotos removidas
@@ -483,6 +529,36 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                   {d === 0 ? "Não chamar" : `${d} dias`}
                 </button>
               ))}
+            </div>
+
+            <div className="mt-5 grid gap-2 sm:grid-cols-2">
+              <Field label="Quem vai executar">
+                <select className="field" value={responsavel} onChange={(e) => setResponsavel(e.target.value)}>
+                  <option value="">{funcionarios.length ? "Não definido" : "Cadastre a equipe em Equipe e comissões"}</option>
+                  {funcionarios.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.nome}
+                      {f.funcao ? ` · ${f.funcao}` : ""}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[13px] text-muted">Sinal recebido agora (opcional)</span>
+                <div className="flex gap-2">
+                  <label className="relative flex-1">
+                    <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[14px] text-meta">R$</span>
+                    <input className="field tnum !pl-10" inputMode="decimal" placeholder="0,00" value={sinal} onChange={(e) => setSinal(e.target.value.replace(/[^0-9,.]/g, ""))} />
+                  </label>
+                  <select className="field !w-[130px]" value={sinalForma} onChange={(e) => setSinalForma(e.target.value as Forma)} aria-label="Forma do sinal">
+                    {FORMAS.map((f) => (
+                      <option key={f.id} value={f.id}>
+                        {f.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
             </div>
           </Section>
 

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarClock, ChevronRight, LayoutGrid, LogOut, Moon, Plus, Sun, Tags } from "lucide-react";
+import { Boxes, CalendarClock, CalendarDays, ChevronRight, FileText, LayoutGrid, LogOut, Moon, Plus, Settings, Sun, Tags, Users, Wallet, Wrench } from "lucide-react";
 import { SHOP } from "@/lib/config";
 import { useAuth } from "./auth-gate";
 import { PitStopLogo } from "./brand";
@@ -14,14 +14,47 @@ const GRUPOS = [
     titulo: "Operação",
     itens: [
       { href: "/", label: "Pátio", icon: LayoutGrid, badge: false },
-      { href: "/entrada/nova", label: "Nova entrada", icon: Plus, badge: false },
+      { href: "/agenda", label: "Agenda", icon: CalendarDays, badge: false },
+      { href: "/orcamentos", label: "Orçamentos", icon: FileText, badge: false },
     ],
   },
-  { titulo: "Clientes", itens: [{ href: "/retornos", label: "Retornos", icon: CalendarClock, badge: true }] },
-  { titulo: "Ajustes", itens: [{ href: "/servicos", label: "Serviços e preços", icon: Tags, badge: false }] },
+  {
+    titulo: "Clientes",
+    itens: [
+      { href: "/clientes", label: "Clientes", icon: Users, badge: false },
+      { href: "/retornos", label: "Retornos", icon: CalendarClock, badge: true },
+    ],
+  },
+  {
+    titulo: "Gestão",
+    itens: [
+      { href: "/financeiro", label: "Financeiro", icon: Wallet, badge: false },
+      { href: "/equipe", label: "Equipe e comissões", icon: Wrench, badge: false },
+      { href: "/estoque", label: "Estoque", icon: Boxes, badge: false },
+    ],
+  },
+  {
+    titulo: "Ajustes",
+    itens: [
+      { href: "/servicos", label: "Serviços e preços", icon: Tags, badge: false },
+      { href: "/configuracoes", label: "Configurações", icon: Settings, badge: false },
+    ],
+  },
 ];
 
-const TITULOS: Record<string, string> = { "/": "Pátio", "/retornos": "Retornos", "/servicos": "Serviços", "/entrada": "Entrada" };
+const TITULOS: Record<string, string> = {
+  "/": "Pátio",
+  "/agenda": "Agenda",
+  "/orcamentos": "Orçamentos",
+  "/clientes": "Clientes",
+  "/retornos": "Retornos",
+  "/financeiro": "Financeiro",
+  "/equipe": "Equipe e comissões",
+  "/estoque": "Estoque",
+  "/servicos": "Serviços",
+  "/configuracoes": "Configurações",
+  "/entrada": "Entrada",
+};
 
 function saudacao() {
   const h = new Date().getHours();
@@ -34,10 +67,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const retornos = useRetornosCount();
   const { theme, setTheme } = useTheme();
   const [menu, setMenu] = useState(false);
+  const [mais, setMais] = useState(false);
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace("/nova", "")));
   const hideBottom = path.startsWith("/entrada");
   const inicial = (email[0] ?? "?").toUpperCase();
-  const tituloAtual = TITULOS[Object.keys(TITULOS).find((k) => k !== "/" && path.startsWith(k)) ?? "/"];
+  const tituloAtual = TITULOS[Object.keys(TITULOS).find((k) => k !== "/" && path.startsWith(k)) ?? "/"] ?? "";
 
   return (
     <div className="min-h-dvh lg:pl-[272px]">
@@ -45,28 +79,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[272px] flex-col p-4 lg:flex">
         <div className="card flex h-full flex-col p-3">
           <Link href="/" className="lift flex items-center justify-center rounded-[16px] bg-[#0b0b0c] px-3 py-3.5" aria-label={`${SHOP.nome} · início`}>
-            <PitStopLogo height={58} />
+            <PitStopLogo height={50} />
           </Link>
 
-          <div className="px-3 pt-6 pb-2">
-            <p className="text-[22px] leading-tight font-semibold tracking-[-0.02em]">{saudacao()}</p>
+          <div className="px-3 pt-5 pb-1">
+            <p className="text-[20px] leading-tight font-semibold tracking-[-0.02em]">{saudacao()}</p>
             <p className="mt-0.5 text-[13px] text-meta first-letter:uppercase">
               {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
             </p>
           </div>
 
-          <nav className="mt-3 flex flex-col gap-5">
+          <nav className="no-scrollbar mt-3 -mr-1 flex flex-1 flex-col gap-4 overflow-y-auto pr-1">
             {GRUPOS.map((g) => (
               <div key={g.titulo}>
-                <p className="px-3 pb-1.5 text-[12px] text-meta">{g.titulo}</p>
-                <div className="flex flex-col gap-1">
+                <p className="px-3 pb-1 text-[12px] text-meta">{g.titulo}</p>
+                <div className="flex flex-col gap-0.5">
                   {g.itens.map((n) => {
                     const on = active(n.href);
                     return (
                       <Link
                         key={n.href}
                         href={n.href}
-                        className={`relative flex h-11 items-center gap-3 rounded-[14px] px-3 text-[14.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-300 ease-[var(--ease-out)] ${
+                        className={`relative flex h-10 shrink-0 items-center gap-3 rounded-[13px] px-3 text-[14px] font-medium transition-[background-color,color,box-shadow,transform] duration-300 ease-[var(--ease-out)] ${
                           on
                             ? "bg-ink text-bg shadow-[0_8px_30px_-8px_rgba(255,255,255,0.3)]"
                             : "text-muted hover:translate-x-0.5 hover:bg-raised hover:text-ink"
@@ -89,7 +123,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          <div className="mt-auto flex flex-col gap-2">
+          <div className="mt-3 flex flex-col gap-2">
             <div className="grid grid-cols-2 gap-1 rounded-[14px] bg-raised p-1" role="radiogroup" aria-label="Tema">
               {(
                 [
@@ -167,9 +201,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             </div>
             <BottomItem href="/retornos" label="Retornos" icon={CalendarClock} on={active("/retornos")} badge={retornos} />
-            <BottomItem href="/servicos" label="Serviços" icon={Tags} on={active("/servicos")} />
+            <button onClick={() => setMais(true)} className={`press relative flex flex-col items-center gap-1 py-1 ${mais ? "text-ink" : "text-meta"}`}>
+              <Settings size={21} strokeWidth={1.7} />
+              <span className="text-[11px] font-medium">Mais</span>
+            </button>
           </div>
         </nav>
+      )}
+      {mais && (
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal>
+          <button className="anim-fade absolute inset-0 bg-black/60" onClick={() => setMais(false)} aria-label="Fechar" />
+          <div className="anim-sheet safe-b absolute inset-x-0 bottom-0 max-h-[85dvh] overflow-y-auto rounded-t-[24px] border border-edge bg-surface p-4">
+            {GRUPOS.map((g) => (
+              <div key={g.titulo} className="mb-3">
+                <p className="px-2 pb-1 text-[12px] text-meta">{g.titulo}</p>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {g.itens.map((n) => (
+                    <Link key={n.href} href={n.href} onClick={() => setMais(false)} className={`flex h-12 items-center gap-2.5 rounded-[14px] px-3 text-[14px] font-medium ${active(n.href) ? "bg-ink text-bg" : "bg-raised"}`}>
+                      <n.icon size={18} /> {n.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div className="mt-2 flex gap-2">
+              <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-[14px] bg-raised text-[14px]">
+                {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />} Tema {theme === "dark" ? "claro" : "escuro"}
+              </button>
+              <button onClick={signOut} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-[14px] bg-raised text-[14px]">
+                <LogOut size={17} /> Sair
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

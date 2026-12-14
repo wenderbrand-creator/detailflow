@@ -26,7 +26,7 @@ export default function ServicosPage() {
   const add = () =>
     setRows((r) => [
       ...(r ?? []),
-      { id: crypto.randomUUID(), nome: "", preco: 0, dias_retorno: null, ativo: true, ordem: (r?.length ?? 0) + 1, dirty: true, novo: true },
+      { id: crypto.randomUUID(), nome: "", preco: 0, dias_retorno: null, garantia_meses: null, ativo: true, ordem: (r?.length ?? 0) + 1, dirty: true, novo: true },
     ]);
 
   async function salvar() {
@@ -35,7 +35,7 @@ export default function ServicosPage() {
     setSaving(true);
     const { error } = await supabase()
       .from("servicos")
-      .upsert(sujos.map(({ id, nome, preco, dias_retorno, ativo, ordem }) => ({ id, nome: nome.trim(), preco: Number(preco) || 0, dias_retorno: dias_retorno || null, ativo, ordem })));
+      .upsert(sujos.map(({ id, nome, preco, dias_retorno, garantia_meses, ativo, ordem }) => ({ id, nome: nome.trim(), preco: Number(preco) || 0, dias_retorno: dias_retorno || null, garantia_meses: garantia_meses || null, ativo, ordem })));
     setSaving(false);
     if (error) toast({ text: `Erro ao salvar: ${error.message}`, tone: "error" });
     else {
@@ -51,7 +51,7 @@ export default function ServicosPage() {
       <div className="flex items-end gap-3">
         <div className="flex-1">
           <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:text-[40px] lg:leading-none lg:tracking-[-0.035em]">Serviços e preços</h1>
-          <p className="mt-1 text-[14px] text-muted lg:mt-3 lg:text-[15px]">Aparecem na nova entrada e somam sozinhos. O prazo de retorno alimenta a aba Retornos.</p>
+          <p className="mt-1 text-[14px] text-muted lg:mt-3 lg:text-[15px]">Aparecem na nova entrada e somam sozinhos. O retorno alimenta a aba Retornos; a garantia gera o certificado do cliente.</p>
         </div>
       </div>
 
@@ -67,13 +67,14 @@ export default function ServicosPage() {
             <span>Serviço</span>
             <span className="text-right">Preço</span>
             <span>Retorno</span>
+            <span>Garantia</span>
             <span className="text-right">Ativo</span>
           </div>
           <ul className="flex flex-col gap-2">
             {rows.map((r) => (
               <li
                 key={r.id}
-                className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl bg-surface p-3 lg:rounded-[22px] lg:bg-white/[0.045] sm:grid-cols-[1fr_140px_170px_72px] ${r.ativo ? "" : "opacity-55"}`}
+                className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl bg-surface p-3 lg:rounded-[22px] lg:bg-white/[0.045] sm:grid-cols-[1fr_130px_160px_150px_72px] ${r.ativo ? "" : "opacity-55"}`}
               >
                 <input
                   className="field !h-11 col-span-2 sm:col-span-1"
@@ -103,6 +104,19 @@ export default function ServicosPage() {
                   <option value={30}>30 dias</option>
                   <option value={90}>90 dias</option>
                   <option value={180}>180 dias</option>
+                </select>
+                <select
+                  className="field !h-11"
+                  value={r.garantia_meses ?? 0}
+                  onChange={(e) => set(r.id, { garantia_meses: Number(e.target.value) || null })}
+                  aria-label="Garantia"
+                >
+                  <option value={0}>Sem garantia</option>
+                  {[3, 6, 12, 24, 36, 48, 60].map((m) => (
+                    <option key={m} value={m}>
+                      {m} meses
+                    </option>
+                  ))}
                 </select>
                 <label className="col-span-2 flex items-center justify-between gap-3 text-[14px] text-muted sm:col-span-1 sm:justify-end">
                   <span className="sm:hidden">Ativo</span>

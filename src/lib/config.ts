@@ -36,3 +36,14 @@ export const PERTENCES = [
 export const LEGENDAS_FOTO = ["Frente", "Traseira", "Lateral esq.", "Lateral dir.", "Teto", "Interior", "Rodas", "Avaria"];
 
 export const DIAS_RETORNO = [0, 30, 90, 180];
+
+export const FORMAS: { id: "pix" | "cartao_credito" | "cartao_debito" | "dinheiro" | "outro"; label: string }[] = [
+  { id: "pix", label: "Pix" },
+  { id: "cartao_credito", label: "Crédito" },
+  { id: "cartao_debito", label: "Débito" },
+  { id: "dinheiro", label: "Dinheiro" },
+  { id: "outro", label: "Outro" },
+];
+export const formaLabel = (f?: string | null) => FORMAS.find((x) => x.id === f)?.label ?? "—";
+
+export const CATEGORIAS_SAIDA = ["Produtos", "Aluguel", "Energia/água", "Salários", "Comissões", "Marketing", "Manutenção", "Impostos", "Outros"];

@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, ClipboardCheck, ExternalLink, Phone, Trash2, X } from "lucide-react";
+import { Check, ClipboardCheck, ExternalLink, Phone, ShieldCheck, Trash2, X } from "lucide-react";
 import { PERTENCES, STAGES, type Status } from "@/lib/config";
 import { brl, displayPlaca, fmtDateTime, formatPhone, waLink } from "@/lib/format";
 import { mensagemEtapa, mensagemVistoria, publicOsUrl } from "@/lib/whatsapp";
 import { supabase } from "@/lib/supabase";
 import type { OrdemServico } from "@/lib/types";
 import { Plate } from "./plate";
+import { OsPagamento } from "./os-pagamento";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 type Foto = { id: string; foto_url: string; legenda: string | null };
@@ -162,6 +163,8 @@ export function OsSheet({
             </dl>
           </section>
 
+          <OsPagamento os={os} onEntregar={() => onMove("entregue")} />
+
           {/* Vistoria */}
           <section className="mt-6">
             <div className="flex items-baseline justify-between">
@@ -218,6 +221,9 @@ export function OsSheet({
               className="flex items-center gap-1.5 text-[14px] text-muted hover:text-ink"
             >
               <ExternalLink size={15} /> Página do cliente
+            </a>
+            <a href={`/garantia/${os.id}`} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 text-[14px] text-muted hover:text-ink">
+              <ShieldCheck size={15} /> Certificado de garantia
             </a>
             <button
               onClick={() => {

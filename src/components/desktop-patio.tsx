@@ -141,7 +141,6 @@ export function DesktopPatio({
         </label>
       </div>
 
-      {loaded && noPatio.length > 0 && <Letreiro lista={all} />}
 
       {/* Indicadores */}
       <div className="mt-5 grid grid-cols-[1fr_1fr_1.15fr_1.5fr] gap-4">
@@ -309,36 +308,6 @@ export function DesktopPatio({
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-/* ---------------- letreiro com os carros do pátio ---------------- */
-function Letreiro({ lista }: { lista: OrdemServico[] }) {
-  const linha = lista.map((o) => ({
-    id: o.id,
-    placa: displayPlaca(o.veiculos?.placa ?? ""),
-    modelo: o.veiculos?.modelo,
-    etapa: STAGES.find((s) => s.id === o.status)?.curto,
-    status: o.status,
-    valor: o.valor_total,
-  }));
-  const dobrado = [...linha, ...linha];
-  return (
-    <div className="mt-5 overflow-hidden rounded-full border border-edge bg-surface py-2.5 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-      <div className="marquee flex w-max gap-8 pl-8">
-        {dobrado.map((l, i) => (
-          <span key={`${l.id}-${i}`} className="flex items-center gap-2.5 text-[13px] whitespace-nowrap">
-            <span className="font-[family-name:var(--font-plate)] text-[16px] font-semibold tracking-[0.04em]">{l.placa}</span>
-            <span className="text-muted">{l.modelo}</span>
-            <span className={`flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[12px] ${l.status === "pronto" ? "bg-amber text-amber-ink" : "bg-raised text-muted"}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${l.status === "pronto" ? "bg-amber-ink" : STAGE_DOT[l.status]}`} />
-              {l.etapa}
-            </span>
-            <span className="tnum text-meta">R$ {int.format(Number(l.valor))}</span>
-          </span>
-        ))}
-      </div>
     </div>
   );
 }

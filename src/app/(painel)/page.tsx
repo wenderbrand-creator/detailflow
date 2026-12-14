@@ -101,6 +101,11 @@ export default function PatioPage() {
       router.push(`/entrada/${os.id}`);
       return;
     }
+    // na entrega, abre a OS para registrar o pagamento antes
+    if (os.status === "pronto") {
+      setOpenId(os.id);
+      return;
+    }
     const next = NEXT_STATUS[os.status];
     if (next) doMove(os, next);
   }
