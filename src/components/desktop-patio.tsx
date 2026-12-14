@@ -7,6 +7,7 @@ import { daysBetween, displayPlaca, normalizePlaca, relativeDay, waLink } from "
 import { mensagemEtapa } from "@/lib/whatsapp";
 import type { OrdemServico } from "@/lib/types";
 import { Avatar } from "./avatar";
+import { useCountUp } from "@/lib/use-count-up";
 import { Plate } from "./plate";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
@@ -14,7 +15,9 @@ const int = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
 const dec = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 /** "R$" pequeno e cinza, número grande */
-function Money({ v, className = "", cents = false }: { v: number; className?: string; cents?: boolean }) {
+function Money({ v, className = "", cents = false, animate = false }: { v: number; className?: string; cents?: boolean; animate?: boolean }) {
+  const anim = useCountUp(v);
+  if (animate) v = anim;
   return (
     <span className={`tnum whitespace-nowrap ${className}`}>
       <span className="mr-1 text-[0.5em] font-normal opacity-55">R$</span>
@@ -97,18 +100,21 @@ export function DesktopPatio({
   const hoje = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 
   return (
-    <div className="mx-auto max-w-[1480px] px-10 pb-12">
+    <div className="mx-auto max-w-[1860px] px-12 pb-12">
       {/* Título */}
       <div className="flex items-end gap-6 pt-2">
         <div className="flex-1">
-          <p className="text-[15px] text-meta first-letter:uppercase">{hoje}</p>
-          <h1 className="mt-1 text-[68px] leading-[0.95] font-light tracking-[-0.04em]">Pátio</h1>
+          <p className="flex items-center gap-3 text-[15px] text-meta first-letter:uppercase">
+            <span className="checker inline-block h-3 w-14 -skew-x-12 rounded-[2px]" aria-hidden />
+            <span className="first-letter:uppercase">{hoje}</span>
+          </p>
+          <h1 className="font-display mt-2 text-[92px] leading-[0.85] font-semibold tracking-[-0.01em] uppercase italic">Pátio</h1>
         </div>
         <Link
           href="/entrada/nova"
-          className="pill-dark press flex h-12 items-center gap-2 rounded-full px-5 text-[14px] font-semibold hover:bg-white/10"
+          className="shine lift flex h-14 items-center gap-2 rounded-full bg-amber px-7 text-[15px] font-bold text-amber-ink"
         >
-          <Plus size={17} strokeWidth={2.2} /> Nova entrada
+          <Plus size={19} strokeWidth={2.6} /> Nova entrada
         </Link>
       </div>
 
@@ -118,18 +124,18 @@ export function DesktopPatio({
         <section className="panel-glass p-7" aria-label="Resumo do pátio">
           <div className="grid grid-cols-3 gap-6">
             <Kpi label="No pátio agora">
-              <span className="tnum">{loaded ? noPatio.length : "–"}</span>
+              <Count v={loaded ? noPatio.length : 0} />
               <span className="ml-2 text-[0.42em] font-normal text-meta">{noPatio.length === 1 ? "carro" : "carros"}</span>
             </Kpi>
-            <Kpi label="Em serviço">{loaded ? <Money v={emServico} /> : "–"}</Kpi>
+            <Kpi label="Em serviço">{loaded ? <Money v={emServico} animate /> : "–"}</Kpi>
             <Kpi label={atrasados.length ? "Passaram da previsão" : "Ticket médio"} alert={atrasados.length > 0}>
               {atrasados.length ? (
                 <>
-                  <span className="tnum">{atrasados.length}</span>
+                  <Count v={atrasados.length} />
                   <span className="ml-2 text-[0.42em] font-normal text-late/80">{atrasados.length === 1 ? "carro" : "carros"}</span>
                 </>
               ) : loaded ? (
-                <Money v={ticket} />
+                <Money v={ticket} animate />
               ) : (
                 "–"
               )}
@@ -148,7 +154,7 @@ export function DesktopPatio({
                   </div>
                   <div className="mt-2.5 h-3 overflow-hidden rounded-full bg-white/[0.06]">
                     <div
-                      className={`anim-grow h-full rounded-full ${s.id === "pronto" ? "hatch-amber" : "bg-[#d9d4cc]"}`}
+                      className={`anim-grow h-full rounded-full ${s.id === "pronto" ? "checker flag-run" : "bg-[#d9d4cc]"}`}
                       style={{ width: `${pct}%`, animationDelay: `${i * 90}ms` }}
                     />
                   </div>
@@ -182,7 +188,7 @@ export function DesktopPatio({
             </span>
           </div>
           <div className="mt-1 flex items-center gap-3">
-            <p className="text-[46px] leading-none font-light tracking-[-0.03em]">{loaded ? <Money v={valorHoje} /> : "–"}</p>
+            <p className="font-display text-[60px] leading-none font-medium tracking-[-0.01em]">{loaded ? <Money v={valorHoje} animate /> : "–"}</p>
             {loaded && (
               <span className="pill-dark rounded-full px-3 py-1.5 text-[13px] font-medium">
                 {entregasHoje.length} {entregasHoje.length === 1 ? "carro" : "carros"} · {prontos.length} {prontos.length === 1 ? "pronto" : "prontos"}
@@ -197,8 +203,8 @@ export function DesktopPatio({
                 <button
                   key={o.id}
                   onClick={() => setTileSel(i)}
-                  className={`press flex w-[104px] shrink-0 flex-col justify-between rounded-t-[22px] px-3.5 pt-3.5 pb-4 text-left transition-[height,background-color] duration-300 ease-[var(--ease-out)] ${
-                    on ? "h-[104px] bg-amber text-amber-ink" : "h-[84px] bg-white/[0.06] text-ink hover:bg-white/10"
+                  className={`press flex w-[118px] shrink-0 flex-col justify-between rounded-t-[22px] px-3.5 pt-3.5 pb-4 text-left transition-[height,background-color] duration-[400ms] ease-[var(--ease-drawer)] ${
+                    on ? "h-[116px] bg-amber text-amber-ink" : "h-[88px] bg-white/[0.06] text-ink hover:h-[96px] hover:bg-white/10"
                   }`}
                 >
                   <span className="font-[family-name:var(--font-plate)] text-[18px] leading-none font-semibold tracking-[0.03em] whitespace-nowrap">
@@ -217,7 +223,7 @@ export function DesktopPatio({
                 target="_blank"
                 rel="noreferrer"
                 title={`Avisar ${tile.veiculos?.clientes?.nome}`}
-                className="press mb-4 ml-auto flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#f3f2ee] px-5 text-[14px] font-semibold text-[#15130f] hover:bg-white"
+                className="lift mb-4 ml-auto flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#f3f2ee] px-5 text-[14px] font-semibold text-[#15130f] hover:bg-white"
               >
                 <WhatsAppIcon size={17} className="text-[#1aa851]" /> Avisar
               </a>
@@ -331,8 +337,9 @@ export function DesktopPatio({
                   const os = all.find((o) => o.id === id);
                   if (os && os.status !== s.id) onMove(os, s.id);
                 }}
-                className={`flex min-h-[420px] flex-col rounded-[26px] p-2 transition-colors ${dragOver === s.id ? "bg-[#f5a524]/15" : "bg-[#e9e7e1]"}`}
+                className={`relative flex min-h-[max(420px,calc(100dvh-660px))] flex-col overflow-hidden rounded-[26px] p-2 transition-[background-color,transform] duration-200 ${dragOver === s.id ? "scale-[1.01] bg-[#fee800]/30" : "bg-[#e9e7e1]"}`}
               >
+                {s.id === "pronto" && <div className="checker flag-run absolute inset-x-0 top-0 h-1.5" aria-hidden />}
                 <div className="flex items-center gap-2 px-2.5 pt-1.5 pb-3">
                   <span className="text-[14px] font-semibold">
                     <span className="text-[#8d877d]">{i + 1}.</span> {s.titulo}
@@ -353,9 +360,10 @@ export function DesktopPatio({
                       {filtrosAtivos ? "Nada com esse filtro" : "Nenhum carro aqui"}
                     </p>
                   ) : (
-                    lista.map((o) => (
+                    lista.map((o, k) => (
                       <LightCard
                         key={o.id}
+                        index={k}
                         os={o}
                         foto={thumbs[o.id]}
                         onOpen={() => onOpen(o.id)}
@@ -373,16 +381,21 @@ export function DesktopPatio({
   );
 }
 
+function Count({ v }: { v: number }) {
+  const n = useCountUp(v, 700);
+  return <span className="tnum">{Math.round(n)}</span>;
+}
+
 function Kpi({ label, children, alert }: { label: string; children: React.ReactNode; alert?: boolean }) {
   return (
     <div>
       <p className={`text-[14px] ${alert ? "text-late" : "text-muted"}`}>{label}</p>
-      <p className={`mt-1.5 text-[42px] leading-none font-light tracking-[-0.03em] ${alert ? "text-late" : ""}`}>{children}</p>
+      <p className={`font-display mt-2 text-[56px] leading-none font-medium tracking-[-0.01em] ${alert ? "text-late" : ""}`}>{children}</p>
     </div>
   );
 }
 
-function LightCard({ os, foto, onOpen, onAdvance }: { os: OrdemServico; foto?: string; onOpen: () => void; onAdvance: () => void }) {
+function LightCard({ os, foto, index = 0, onOpen, onAdvance }: { os: OrdemServico; foto?: string; index?: number; onOpen: () => void; onAdvance: () => void }) {
   const v = os.veiculos!;
   const stage = STAGES.find((s) => s.id === os.status);
   const late = isLate(os);
@@ -395,7 +408,8 @@ function LightCard({ os, foto, onOpen, onAdvance }: { os: OrdemServico; foto?: s
         e.dataTransfer.setData("text/os", os.id);
         e.dataTransfer.effectAllowed = "move";
       }}
-      className="anim-card group cursor-grab rounded-[22px] bg-[#f8f7f4] p-3.5 transition-[background-color,transform] duration-200 hover:bg-white active:cursor-grabbing"
+      style={{ animationDelay: `${index * 60}ms`, animationFillMode: "both" }}
+      className="anim-card lift lift-card cursor-grab rounded-[22px] bg-[#f8f7f4] p-3.5 hover:bg-white active:cursor-grabbing"
     >
       <button onClick={onOpen} className="block w-full text-left" aria-label={`Abrir OS ${os.numero}`}>
         <div className="flex items-center gap-3">
@@ -421,7 +435,7 @@ function LightCard({ os, foto, onOpen, onAdvance }: { os: OrdemServico; foto?: s
         </ul>
 
         <div className="mt-3.5 flex items-end justify-between">
-          <p className="text-[24px] leading-none font-light tracking-[-0.02em] text-[#15130f]">
+          <p className="font-display text-[28px] leading-none font-semibold tracking-[-0.01em] text-[#15130f]">
             <Money v={Number(os.valor_total)} />
           </p>
           {quando && (
@@ -439,16 +453,16 @@ function LightCard({ os, foto, onOpen, onAdvance }: { os: OrdemServico; foto?: s
           target="_blank"
           rel="noreferrer"
           aria-label={`WhatsApp para ${v.clientes.nome}`}
-          className="press flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ebe9e3] text-[#1aa851] hover:bg-[#e1ded6]"
+          className="lift flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ebe9e3] text-[#1aa851] hover:bg-[#1aa851] hover:text-white"
         >
           <WhatsAppIcon size={18} />
         </a>
         <button
           onClick={onAdvance}
-          className="press flex h-10 flex-1 items-center justify-center gap-1 rounded-full bg-[#15130f] text-[13px] font-semibold text-white hover:bg-black"
+          className="group lift flex h-10 flex-1 items-center justify-center gap-1 rounded-full bg-[#15130f] text-[13px] font-semibold text-white hover:bg-black"
         >
           {stage?.acao}
-          <ChevronRight size={15} strokeWidth={2.4} className="text-amber" />
+          <ChevronRight size={15} strokeWidth={2.4} className="nudge text-amber" />
         </button>
       </div>
     </article>

@@ -3,7 +3,7 @@ import "./globals.css";
 import { SwRegister } from "@/components/sw-register";
 
 export const metadata: Metadata = {
-  title: { default: "DetailFlow · Pit Stop", template: "%s · DetailFlow" },
+  title: { default: "Pit Stop · DetailFlow", template: "%s · Pit Stop" },
   description: "Pátio, vistoria digital e pós-venda da Pit Stop Car Detailing.",
   applicationName: "DetailFlow",
   appleWebApp: { capable: true, title: "DetailFlow", statusBarStyle: "black-translucent" },
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Manrope:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow+Semi+Condensed:ital,wght@0,500;0,600;1,600;1,700&family=Manrope:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>

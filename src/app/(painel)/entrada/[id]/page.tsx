@@ -323,11 +323,11 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
   return (
     <div className="min-h-dvh pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0">
       <header className="safe-t sticky top-0 z-30 bg-bg/95 lg:static lg:bg-transparent">
-        <div className="mx-auto flex h-14 max-w-[720px] items-center gap-2 px-2 lg:h-24 lg:max-w-[1480px] lg:gap-4 lg:px-10">
+        <div className="mx-auto flex h-14 max-w-[720px] items-center gap-2 px-2 lg:h-28 lg:max-w-[1860px] lg:gap-4 lg:px-12">
           <Link href="/" className="press flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink" aria-label="Voltar ao pátio">
             <ArrowLeft size={22} />
           </Link>
-          <h1 className="flex-1 text-[18px] font-semibold lg:text-[44px] lg:font-light lg:tracking-[-0.03em]">{titulo}</h1>
+          <h1 className="flex-1 text-[18px] font-semibold lg:font-display lg:text-[64px] lg:leading-none lg:font-semibold lg:tracking-[-0.01em] lg:uppercase lg:italic">{titulo}</h1>
           {osOriginal && <span className="tnum pr-2 text-[13px] text-meta">OS nº {osOriginal.numero}</span>}
         </div>
       </header>
@@ -337,7 +337,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
           <Loader2 className="animate-spin text-meta" />
         </div>
       ) : (
-        <div className="mx-auto max-w-[720px] px-4 lg:grid lg:max-w-[1480px] lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-5 lg:px-10 lg:pb-12">
+        <div className="mx-auto max-w-[720px] px-4 lg:grid lg:max-w-[1860px] lg:grid-cols-[minmax(0,1fr)_460px] lg:items-start lg:gap-5 lg:px-12 lg:pb-12">
           <div className="min-w-0">
           {!editId && (
             <div className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-surface p-1 lg:mt-0 lg:mb-4 lg:w-[360px] lg:bg-[#f3f2ee]" role="tablist">
@@ -424,7 +424,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
                 {catalogo.map((s) => {
                   const on = selecionados.includes(s.id);
                   return (
@@ -433,8 +433,8 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                       type="button"
                       onClick={() => toggle(s.id)}
                       aria-pressed={on}
-                      className={`press relative flex min-h-[64px] flex-col justify-center rounded-2xl px-3.5 py-2.5 text-left transition-colors ${
-                        on ? "bg-amber text-amber-ink" : "bg-surface hover:bg-raised"
+                      className={`lift relative flex min-h-[64px] flex-col justify-center rounded-2xl px-3.5 py-2.5 text-left ${
+                        on ? "anim-pop bg-amber text-amber-ink" : "bg-surface hover:bg-raised"
                       }`}
                     >
                       <span className="pr-5 text-[14px] leading-tight font-semibold">{s.nome}</span>
@@ -469,7 +469,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                     retornoTocado.current = true;
                     setDiasRetorno(d);
                   }}
-                  className={`press h-11 rounded-xl text-[14px] font-semibold ${diasRetorno === d ? "bg-ink text-bg" : "bg-surface text-muted hover:bg-raised"}`}
+                  className={`lift h-11 rounded-xl text-[14px] font-semibold ${diasRetorno === d ? "bg-ink text-bg" : "bg-surface text-muted hover:bg-raised"}`}
                 >
                   {d === 0 ? "Não chamar" : `${d} dias`}
                 </button>
@@ -743,7 +743,7 @@ function Resumo({
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-[13px] text-meta">Total</p>
-              <p className="tnum text-[40px] leading-none font-light tracking-[-0.03em] text-amber">
+              <p className="tnum font-display text-[52px] leading-none font-semibold tracking-[-0.01em] text-amber">
                 <span className="mr-1 text-[0.45em] text-amber/60">R$</span>
                 {total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
               </p>
@@ -759,7 +759,7 @@ function Resumo({
           <button
             onClick={onSave}
             disabled={disabled}
-            className="press mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-amber text-[15px] font-semibold text-amber-ink disabled:opacity-70"
+            className="shine lift mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-amber text-[15px] font-bold text-amber-ink disabled:opacity-70"
           >
             {saving ? (
               <>

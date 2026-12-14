@@ -5,7 +5,7 @@ import { PERTENCES, SHOP, STAGES } from "@/lib/config";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/config";
 import { brl, displayPlaca, fmtDateTime } from "@/lib/format";
 import { Plate } from "@/components/plate";
-import { BrandMark } from "@/components/brand";
+import { PitStopLogo } from "@/components/brand";
 
 type OsPublica = {
   id: string;
@@ -65,13 +65,15 @@ export default async function OsPublicaPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="safe-t mx-auto max-w-[640px] px-5 pt-6 pb-14">
-      <header className="flex items-center gap-2.5">
-        <BrandMark size={26} />
-        <div className="leading-tight">
-          <p className="text-[15px] font-semibold">{SHOP.nome}</p>
-          <p className="text-[12px] text-meta">{SHOP.cidade}</p>
-        </div>
+      <header className="flex items-center justify-between gap-3">
+        <PitStopLogo height={56} />
+        <p className="text-right text-[12px] leading-tight text-meta">
+          Vistoria digital
+          <br />
+          {SHOP.cidade}
+        </p>
       </header>
+      <div className="checker mt-5 h-2.5 rounded-full" aria-hidden />
 
       <section className="mt-10">
         <p className="text-[15px] text-muted">Olá, {os.cliente_nome}. Esta é a vistoria do seu carro.</p>

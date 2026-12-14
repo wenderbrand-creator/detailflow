@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Bell, CalendarClock, LayoutGrid, LogOut, Plus, Tags } from "lucide-react";
 import { SHOP } from "@/lib/config";
 import { useAuth } from "./auth-gate";
-import { BrandMark } from "./brand";
+import { PitStopLogo } from "./brand";
 import { useRetornosCount } from "@/lib/use-retornos";
 
 const NAV = [
@@ -22,28 +23,47 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const hideBottom = path.startsWith("/entrada");
   const inicial = (email[0] ?? "?").toUpperCase();
 
+  // pílula âmbar que desliza até a aba ativa
+  const navRef = useRef<HTMLElement>(null);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
+  useLayoutEffect(() => {
+    const el = navRef.current?.querySelector<HTMLElement>("[data-on='true']");
+    if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
+    else setPill(null);
+  }, [path, retornos]);
+
   return (
     <div className="min-h-dvh">
       {/* Barra superior — desktop */}
-      <header className="mx-auto hidden h-[92px] max-w-[1480px] items-center gap-6 px-10 lg:flex">
-        <Link href="/" className="flex w-[260px] items-center gap-3">
-          <BrandMark size={34} />
-          <span className="leading-tight">
-            <span className="block text-[18px] font-semibold tracking-[-0.01em]">DetailFlow</span>
-            <span className="block text-[12px] text-meta">{SHOP.nome}</span>
+      <header className="mx-auto hidden h-[100px] max-w-[1860px] items-center gap-6 px-12 lg:flex">
+        <Link href="/" className="lift flex w-[300px] items-center gap-4" aria-label={`${SHOP.nome} · início`}>
+          <PitStopLogo height={52} />
+          <span className="h-9 w-px bg-white/10" />
+          <span className="text-[12px] leading-tight text-meta">
+            Painel
+            <br />
+            <span className="font-semibold text-muted">DetailFlow</span>
           </span>
         </Link>
 
-        <nav className="mx-auto flex items-center gap-1 rounded-full bg-[#f3f2ee] p-1.5 text-[#15130f]">
+        <nav ref={navRef} className="relative mx-auto flex items-center gap-1 rounded-full bg-[#f3f2ee] p-1.5 text-[#15130f]">
+          {pill && (
+            <span
+              aria-hidden
+              className="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-amber transition-[transform,width] duration-[420ms] ease-[var(--ease-drawer)] motion-reduce:transition-none"
+              style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}
+            />
+          )}
           {NAV.map((n) => {
             const on = active(n.href);
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`press flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-colors ${
-                  on ? "bg-amber text-amber-ink" : "text-[#4a463f] hover:bg-black/5"
-                }`}
+                data-on={on}
+                className={`press relative z-10 flex h-11 items-center gap-2 rounded-full px-6 text-[14.5px] font-semibold transition-colors duration-300 ${
+                  on ? "text-amber-ink" : "text-[#4a463f] hover:bg-black/5"
+                } ${on && !pill ? "bg-amber" : ""}`}
               >
                 {on && <span className="h-1.5 w-1.5 rounded-full bg-amber-ink" />}
                 {n.label}
@@ -57,18 +77,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="flex w-[260px] items-center justify-end gap-2.5">
+        <div className="flex w-[300px] items-center justify-end gap-2.5">
           <Link
             href="/retornos"
-            className="pill-dark press relative flex h-12 w-12 items-center justify-center rounded-full text-muted hover:text-ink"
+            className="pill-dark lift relative flex h-12 w-12 items-center justify-center rounded-full text-muted hover:text-ink"
             aria-label={`${retornos} retornos para chamar`}
           >
             <Bell size={19} strokeWidth={1.7} />
-            {retornos > 0 && <span className="absolute top-3 right-3.5 h-2 w-2 rounded-full bg-amber" />}
+            {retornos > 0 && <span className="absolute top-3 right-3.5 h-2 w-2 rounded-full bg-amber"><span className="absolute inset-0 animate-ping rounded-full bg-amber/70 motion-reduce:hidden" /></span>}
           </Link>
           <button
             onClick={signOut}
-            className="pill-dark press flex h-12 w-12 items-center justify-center rounded-full text-muted hover:text-ink"
+            className="pill-dark lift flex h-12 w-12 items-center justify-center rounded-full text-muted hover:text-ink"
             aria-label="Sair"
             title="Sair"
           >

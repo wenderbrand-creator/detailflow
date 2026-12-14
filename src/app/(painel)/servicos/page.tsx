@@ -47,10 +47,10 @@ export default function ServicosPage() {
   const sujo = rows?.some((r) => r.dirty);
 
   return (
-    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-28 lg:max-w-[1100px] lg:px-10 lg:pt-2">
+    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-28 lg:max-w-[1300px] lg:px-12 lg:pt-2">
       <div className="flex items-end gap-3">
         <div className="flex-1">
-          <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:text-[68px] lg:leading-[0.95] lg:font-light lg:tracking-[-0.04em]">Serviços</h1>
+          <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:font-display lg:text-[92px] lg:leading-[0.85] lg:font-semibold lg:tracking-[-0.01em] lg:uppercase lg:italic">Serviços</h1>
           <p className="mt-1 text-[14px] text-muted lg:mt-3 lg:text-[15px]">Aparecem na nova entrada e somam sozinhos. O prazo de retorno alimenta a aba Retornos.</p>
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function ServicosPage() {
             {rows.map((r) => (
               <li
                 key={r.id}
-                className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl bg-surface p-3 lg:rounded-[22px] lg:bg-white/[0.045] sm:grid-cols-[1fr_130px_130px_72px] ${r.ativo ? "" : "opacity-55"}`}
+                className={`grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl bg-surface p-3 lg:rounded-[22px] lg:bg-white/[0.045] sm:grid-cols-[1fr_140px_170px_72px] ${r.ativo ? "" : "opacity-55"}`}
               >
                 <input
                   className="field !h-11 col-span-2 sm:col-span-1"
@@ -121,7 +121,7 @@ export default function ServicosPage() {
               </li>
             ))}
           </ul>
-          <button onClick={add} className="press mt-3 flex h-12 items-center gap-2 rounded-full px-4 font-semibold text-muted hover:text-ink">
+          <button onClick={add} className="lift mt-3 flex h-12 items-center gap-2 rounded-full px-4 font-semibold text-muted hover:text-ink">
             <Plus size={18} /> Adicionar serviço
           </button>
         </div>
@@ -132,7 +132,7 @@ export default function ServicosPage() {
           <button
             onClick={salvar}
             disabled={saving}
-            className="press flex h-12 items-center gap-2 rounded-full bg-amber px-7 font-semibold text-amber-ink shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
+            className="shine lift flex h-12 items-center gap-2 rounded-full bg-amber px-7 font-bold text-amber-ink shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
           >
             {saving && <Loader2 size={18} className="animate-spin" />} Salvar alterações
           </button>

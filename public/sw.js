@@ -1,5 +1,5 @@
 /* DetailFlow service worker — shell offline + cache de estáticos */
-const VERSION = "df-v1";
+const VERSION = "df-v2";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const PRECACHE = ["/", "/retornos", "/entrada/nova", "/manifest.webmanifest", "/icons/icon-192.png"];

@@ -30,8 +30,8 @@ export default function RetornosPage() {
   }
 
   return (
-    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-8 lg:max-w-[1480px] lg:px-10 lg:pt-2 lg:pb-12">
-      <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:text-[68px] lg:leading-[0.95] lg:font-light lg:tracking-[-0.04em]">Retornos</h1>
+    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-8 lg:max-w-[1860px] lg:px-12 lg:pt-2 lg:pb-12">
+      <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:font-display lg:text-[92px] lg:leading-[0.85] lg:font-semibold lg:tracking-[-0.01em] lg:uppercase lg:italic">Retornos</h1>
       <p className="mt-1 text-[14px] text-muted">
         Clientes de vitrificação, higienização e PPF com manutenção vencendo nos próximos {JANELA_PROXIMOS} dias.
       </p>
@@ -45,7 +45,7 @@ export default function RetornosPage() {
           ].map(([l, n, c]) => (
             <div key={l as string}>
               <p className={`text-[14px] ${c || "text-muted"}`}>{l}</p>
-              <p className={`tnum mt-1.5 text-[52px] leading-none font-light tracking-[-0.03em] ${c}`}>
+              <p className={`tnum font-display mt-2 text-[64px] leading-none font-medium ${c}`}>
                 {n}
                 <span className="ml-2 text-[0.35em] text-meta">{n === 1 ? "cliente" : "clientes"}</span>
               </p>
@@ -110,14 +110,14 @@ function Grupo({
       <h2 className="mb-2.5 flex lg:mb-4 lg:text-[19px] items-baseline gap-2 text-[16px] font-semibold">
         {titulo} <span className="tnum text-[13px] text-meta">{lista.length}</span>
       </h2>
-      <ul className="flex flex-col gap-2 lg:grid lg:grid-cols-2">
+      <ul className="flex flex-col gap-2 lg:grid lg:grid-cols-2 2xl:grid-cols-3">
         {lista.map((r) => {
           const v = r.os.veiculos!;
           const servico = r.os.servicos_lista.find((s) => /vitrif|higien|ppf/i.test(s.nome))?.nome ?? r.os.servicos_lista[0]?.nome;
           const quando =
             r.faltam === 0 ? "Vence hoje" : r.faltam === 1 ? "Vence amanhã" : r.faltam > 0 ? `Vence ${fmtWeekday(r.vence.toISOString())}` : `Venceu há ${-r.faltam} ${r.faltam === -1 ? "dia" : "dias"}`;
           return (
-            <li key={r.os.id} className={`anim-card flex items-center gap-3 rounded-2xl bg-surface p-3.5 lg:rounded-[22px] lg:bg-white/[0.045] lg:p-4 ${quiet ? "opacity-60" : ""}`}>
+            <li key={r.os.id} className={`anim-card lift flex items-center gap-3 rounded-2xl bg-surface p-3.5 lg:rounded-[22px] lg:bg-white/[0.045] lg:p-4 lg:hover:bg-white/[0.07] ${quiet ? "opacity-60" : ""}`}>
               <Plate placa={v.placa} size="sm" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[15px] leading-tight font-semibold">
@@ -138,7 +138,7 @@ function Grupo({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => onCall(r)}
-                  className="press flex h-11 shrink-0 items-center gap-2 rounded-full bg-raised px-4 text-[14px] font-semibold hover:bg-raised-2"
+                  className="lift flex h-11 shrink-0 items-center gap-2 rounded-full bg-raised px-4 text-[14px] font-semibold hover:bg-[#1aa851] hover:text-white [&>svg]:hover:text-white"
                 >
                   <WhatsAppIcon size={18} className="text-wa" />
                   <span className="hidden sm:inline">Chamar</span>

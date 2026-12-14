@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DetailFlow · Pit Stop Car Detailing",
-    short_name: "DetailFlow",
+    name: "Pit Stop Car Detailing · DetailFlow",
+    short_name: "Pit Stop",
     description: "Pátio, vistoria digital e pós-venda da estética automotiva.",
     start_url: "/",
     scope: "/",

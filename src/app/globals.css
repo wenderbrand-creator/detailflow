@@ -14,15 +14,16 @@
   --color-ink: #f5f3f0;
   --color-muted: #b6b1aa;
   --color-meta: #958f87;
-  --color-amber: #f5a524;
-  --color-amber-ink: #1c1300;
-  --color-amber-soft: #3a2a0e;
+  --color-amber: #fee800;
+  --color-amber-ink: #121100;
+  --color-amber-soft: #3a3606;
   --color-late: #ff7a66;
   --color-late-soft: #3d1c17;
   --color-ok: #8fd694;
   --color-wa: #25d366;
 
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
   --font-plate: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -182,7 +183,7 @@ textarea.field {
 @media (min-width: 1024px) {
   body {
     background:
-      radial-gradient(1200px 700px at 12% -10%, #24211d 0%, transparent 60%),
+      radial-gradient(1200px 700px at 12% -10%, #25241b 0%, transparent 60%),
       radial-gradient(900px 600px at 100% 0%, #1b1d20 0%, transparent 55%),
       var(--color-bg);
     background-attachment: fixed;
@@ -206,7 +207,21 @@ textarea.field {
 
 /* barra listrada (tipo "progresso") */
 @utility hatch-amber {
-  background: repeating-linear-gradient(-45deg, #f5a524 0 5px, #d88a0c 5px 10px);
+  background: repeating-linear-gradient(-45deg, #fee800 0 5px, #d6c300 5px 10px);
+}
+/* bandeira quadriculada da Pit Stop */
+@utility checker {
+  background-color: #121100;
+  background-image: conic-gradient(#fee800 25%, transparent 0 50%, #fee800 0 75%, transparent 0);
+  background-size: 12px 12px;
+}
+@utility checker-lg {
+  background-color: #121100;
+  background-image: conic-gradient(#fee800 25%, transparent 0 50%, #fee800 0 75%, transparent 0);
+  background-size: 20px 20px;
+}
+@utility font-display {
+  font-family: var(--font-display);
 }
 @utility hatch-soft {
   background: repeating-linear-gradient(-45deg, rgba(20, 18, 15, 0.07) 0 5px, transparent 5px 10px);
@@ -226,5 +241,89 @@ textarea.field {
 @media (prefers-reduced-motion: reduce) {
   .anim-grow {
     animation: none;
+  }
+}
+
+/* ===== Movimento dos botões e cards ===== */
+.lift {
+  transition: transform 220ms var(--ease-out), background-color 180ms ease, box-shadow 220ms var(--ease-out), color 180ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lift:hover {
+    transform: translateY(-2px);
+  }
+  .lift-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+  }
+  .group:hover .nudge {
+    transform: translateX(3px);
+  }
+}
+.lift:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 120ms;
+}
+.nudge {
+  transition: transform 220ms var(--ease-out);
+}
+
+/* brilho que passa no botão amarelo ao passar o mouse */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .shine:hover::after {
+    transform: translateX(120%);
+    transition: transform 700ms var(--ease-out);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.anim-pop {
+  animation: pop 260ms var(--ease-out);
+}
+@keyframes flag {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 24px 0;
+  }
+}
+.flag-run {
+  animation: flag 900ms linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .lift:hover,
+  .lift-card:hover {
+    transform: none !important;
+  }
+  .shine::after,
+  .flag-run,
+  .anim-pop {
+    animation: none;
+    display: none;
   }
 }

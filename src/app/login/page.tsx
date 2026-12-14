@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { SHOP } from "@/lib/config";
-import { Wordmark } from "@/components/brand";
+import { PitStopLogo } from "@/components/brand";
 import { Plate } from "@/components/plate";
 
 export default function LoginPage() {
@@ -53,12 +53,25 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="safe-t flex min-h-dvh flex-col px-5 py-8 sm:items-center sm:justify-center">
-      <div className="w-full max-w-[380px]">
-        <Wordmark />
-        <div className="mt-14 sm:mt-10">
+    <div className="safe-t flex min-h-dvh flex-col px-5 py-8 sm:items-center sm:justify-center lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-0 lg:p-6">
+      <div className="panel-glass relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
+        <PitStopLogo height={120} />
+        <div>
+          <p className="font-display text-[96px] leading-[0.85] font-semibold uppercase italic">
+            Do pátio
+            <br />à <span className="text-amber">entrega.</span>
+          </p>
+          <p className="mt-5 max-w-[440px] text-[16px] text-muted">Vistoria com fotos e assinatura, carros andando no quadro e o cliente avisado no WhatsApp.</p>
+        </div>
+        <div className="checker-lg flag-run absolute right-0 bottom-0 left-0 h-5" aria-hidden />
+      </div>
+      <div className="w-full max-w-[380px] lg:mx-auto lg:flex lg:flex-col lg:justify-center">
+        <div className="lg:hidden">
+          <PitStopLogo height={64} />
+        </div>
+        <div className="mt-14 sm:mt-10 lg:mt-0">
           <Plate placa="PIT5T0P" size="lg" />
-          <h1 className="mt-6 text-[26px] leading-tight font-semibold tracking-[-0.02em]">
+          <h1 className="mt-6 text-[26px] leading-tight font-semibold tracking-[-0.02em] lg:font-display lg:text-[44px] lg:uppercase lg:italic">
             {mode === "entrar" ? "Entrar no pátio" : "Primeiro acesso"}
           </h1>
           <p className="mt-1.5 text-muted">
@@ -102,7 +115,7 @@ export default function LoginPage() {
 
           <button
             disabled={busy}
-            className="press mt-2 flex h-12 items-center justify-center gap-2 rounded-full bg-amber font-semibold text-amber-ink disabled:opacity-60"
+            className="shine lift mt-2 flex h-12 items-center justify-center gap-2 rounded-full bg-amber font-bold text-amber-ink disabled:opacity-60"
           >
             {busy && <Loader2 size={18} className="animate-spin" />}
             {mode === "entrar" ? "Entrar" : "Criar senha"}

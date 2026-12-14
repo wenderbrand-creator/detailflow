@@ -113,6 +113,18 @@ export const SignaturePad = forwardRef<SignatureHandle, { onChange?: (empty: boo
   }));
 
   return (
+    <div>
+      <div className="mb-2 flex items-center justify-between">
+        <span className="text-[13px] text-meta">{empty ? "Peça para o cliente assinar com o dedo" : "Assinatura registrada"}</span>
+        <button
+          type="button"
+          onClick={clear}
+          disabled={empty}
+          className="lift flex h-9 items-center gap-1.5 rounded-full bg-raised px-3.5 text-[13px] font-semibold text-ink hover:bg-raised-2 disabled:opacity-40"
+        >
+          <Eraser size={14} /> Limpar assinatura
+        </button>
+      </div>
     <div className="relative">
       <canvas
         ref={canvas}
@@ -129,15 +141,7 @@ export const SignaturePad = forwardRef<SignatureHandle, { onChange?: (empty: boo
           Assinatura do cliente
         </span>
       )}
-      {!empty && (
-        <button
-          type="button"
-          onClick={clear}
-          className="press absolute top-2.5 right-2.5 flex h-9 items-center gap-1.5 rounded-full bg-black/80 px-3 text-[13px] font-medium text-white"
-        >
-          <Eraser size={14} /> Limpar
-        </button>
-      )}
+    </div>
     </div>
   );
 });
