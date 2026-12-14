@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-14T16:31:37.690Z",
+        "reason": "taste-skill app sheet (true-black-flat, seed 420583988) deals Inter for UI text; product character comes from the Barlow Condensed Mercosul plate"
+      }
+    ]
+  }
+}
