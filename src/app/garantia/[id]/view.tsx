@@ -31,7 +31,7 @@ export function Certificado({ g }: { g: Garantia }) {
       </div>
 
       <article className="mx-auto max-w-[820px] overflow-hidden rounded-[28px] bg-white text-[#111] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)] print:rounded-none print:shadow-none">
-        <header className="relative flex items-center justify-between bg-[#0b0b0c] px-10 py-8">
+        <header className="relative flex items-center justify-between bg-[#0b0b0c] px-6 sm:px-10 py-8">
           <PitStopLogo height={70} />
           <div className="text-right text-white">
             <p className="text-[12px] tracking-wide text-white/60">Certificado nº</p>
@@ -40,7 +40,7 @@ export function Certificado({ g }: { g: Garantia }) {
           <div className="checker absolute inset-x-0 bottom-0 h-2.5" aria-hidden />
         </header>
 
-        <div className="px-10 pt-10 pb-8">
+        <div className="px-6 sm:px-10 pt-10 pb-8">
           <div className="flex items-center gap-3 text-[#7d6b00]">
             <ShieldCheck size={26} />
             <p className="text-[15px] font-semibold">Certificado de garantia</p>
@@ -56,7 +56,7 @@ export function Certificado({ g }: { g: Garantia }) {
           {g.itens.length === 0 ? (
             <p className="mt-8 rounded-2xl bg-[#f3f3f0] px-5 py-4 text-[14.5px] text-[#555]">Esta OS não tem serviços com garantia cadastrada.</p>
           ) : (
-            <table className="mt-8 w-full text-left text-[14.5px]">
+            <div className="mt-8 overflow-x-auto"><table className="w-full min-w-[520px] text-left text-[14.5px]">
               <thead>
                 <tr className="border-b border-[#e3e3df] text-[12.5px] text-[#77777d]">
                   <th className="pb-2 font-medium">Tratamento</th>
@@ -78,7 +78,7 @@ export function Certificado({ g }: { g: Garantia }) {
                   );
                 })}
               </tbody>
-            </table>
+            </table></div>
           )}
 
           <div className="mt-8 grid gap-4 text-[13px] leading-relaxed text-[#555] sm:grid-cols-2">
@@ -93,7 +93,7 @@ export function Certificado({ g }: { g: Garantia }) {
           </div>
         </div>
 
-        <footer className="flex flex-wrap items-end justify-between gap-6 border-t border-[#efefec] px-10 py-8">
+        <footer className="flex flex-wrap items-end justify-between gap-6 border-t border-[#efefec] px-6 sm:px-10 py-8">
           <div>
             <div className="h-10 w-56 border-b border-[#bbb]" />
             <p className="mt-1.5 text-[12.5px] text-[#777]">{g.loja.nome}</p>
