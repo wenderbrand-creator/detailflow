@@ -1,48 +1,90 @@
 @import "tailwindcss";
 
 /*
-  DetailFlow — true-black flat, aquecido.
-  Elevação só por luminosidade (sem bordas/sombras em cartões).
-  Âmbar = a cor da Pit Stop: vai em dado (valor, etapa ativa, prazo) e na ação principal.
+  DetailFlow · Pit Stop — dark premium (padrão) e claro.
+  Cores vêm de variáveis por tema; o amarelo da Pit Stop é a única cor de destaque.
 */
-@theme {
-  --color-bg: #0d0c0b;
-  --color-surface: #171615;
-  --color-raised: #211f1d;
-  --color-raised-2: #2c2926;
-  --color-rule: #262321;
-  --color-ink: #f5f3f0;
-  --color-muted: #b6b1aa;
-  --color-meta: #958f87;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-raised-2: var(--raised-2);
+  --color-rule: var(--rule);
+  --color-edge: var(--edge);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-meta: var(--meta);
   --color-amber: #fee800;
-  --color-amber-ink: #121100;
-  --color-amber-soft: #3a3606;
-  --color-late: #ff7a66;
-  --color-late-soft: #3d1c17;
-  --color-ok: #8fd694;
+  --color-amber-ink: #111100;
+  --color-amber-soft: var(--amber-soft);
+  --color-gold: var(--gold);
+  --color-late: var(--late);
+  --color-late-soft: var(--late-soft);
+  --color-ok: var(--ok);
   --color-wa: #25d366;
 
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Barlow Semi Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "General Sans", ui-sans-serif, system-ui, sans-serif;
   --font-plate: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-:root {
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --bg: #09090b;
+  --surface: #111113;
+  --raised: #19191c;
+  --raised-2: #232327;
+  --rule: rgba(255, 255, 255, 0.07);
+  --edge: rgba(255, 255, 255, 0.07);
+  --edge-hi: rgba(255, 255, 255, 0.13);
+  --ink: #f6f6f4;
+  --muted: #a3a3ab;
+  --meta: #74747d;
+  --amber-soft: rgba(254, 232, 0, 0.13);
+  --gold: #fee800;
+  --late: #ff6f5c;
+  --late-soft: #3a1612;
+  --ok: #5ee08b;
+  --glow: rgba(254, 232, 0, 0.32);
+  --card-hi: rgba(255, 255, 255, 0.045);
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #efefec;
+  --surface: #ffffff;
+  --raised: #f2f2ef;
+  --raised-2: #e6e6e2;
+  --rule: rgba(0, 0, 0, 0.07);
+  --edge: rgba(0, 0, 0, 0.06);
+  --edge-hi: rgba(0, 0, 0, 0.1);
+  --ink: #0d0d0e;
+  --muted: #55555c;
+  --meta: #7b7b83;
+  --amber-soft: rgba(254, 232, 0, 0.35);
+  --gold: #7d6b00;
+  --late: #d23c27;
+  --late-soft: #fde4de;
+  --ok: #15803d;
+  --glow: rgba(230, 200, 0, 0.45);
+  --card-hi: rgba(255, 255, 255, 0.9);
+  --shadow: 0 20px 50px -24px rgba(20, 20, 10, 0.25);
 }
 
 html,
 body {
   background: var(--color-bg);
   color: var(--color-ink);
+  transition: background-color 300ms ease, color 300ms ease;
 }
 
 body {
   font-family: var(--font-sans);
-  font-feature-settings: "ss01";
   font-size: 15px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
@@ -162,7 +204,7 @@ select {
   color: var(--color-meta);
 }
 .field:focus {
-  background: var(--color-raised-2);
+  background: var(--color-surface);
   box-shadow: inset 0 0 0 1.5px var(--color-amber);
 }
 textarea.field {
@@ -179,30 +221,36 @@ textarea.field {
   padding-top: env(safe-area-inset-top);
 }
 
-/* ===== Desktop: painéis grandes, estilo dashboard ===== */
+/* ===== Superfícies ===== */
 @media (min-width: 1024px) {
-  body {
+  [data-theme="dark"] body,
+  :root:not([data-theme]) body {
     background:
-      radial-gradient(1200px 700px at 12% -10%, #25241b 0%, transparent 60%),
-      radial-gradient(900px 600px at 100% 0%, #1b1d20 0%, transparent 55%),
+      radial-gradient(900px 500px at 85% -10%, rgba(254, 232, 0, 0.06) 0%, transparent 60%),
+      radial-gradient(1000px 600px at 20% 0%, rgba(255, 255, 255, 0.035) 0%, transparent 60%),
       var(--color-bg);
     background-attachment: fixed;
   }
 }
 
-@utility panel-glass {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.075);
-  border-radius: 30px;
+@utility card {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 var(--card-hi);
 }
-@utility panel-light {
-  background: #f3f2ee;
-  color: #15130f;
-  border-radius: 34px;
+@utility panel-glass {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  box-shadow: inset 0 1px 0 var(--card-hi);
 }
 @utility pill-dark {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: var(--raised);
+  border: 1px solid var(--edge);
+}
+@utility glow {
+  box-shadow: 0 0 0 1px rgba(254, 232, 0, 0.55), 0 12px 40px -8px var(--glow);
 }
 
 /* barra listrada (tipo "progresso") */
@@ -224,10 +272,10 @@ textarea.field {
   font-family: var(--font-display);
 }
 @utility hatch-soft {
-  background: repeating-linear-gradient(-45deg, rgba(20, 18, 15, 0.07) 0 5px, transparent 5px 10px);
+  background: repeating-linear-gradient(-45deg, var(--rule) 0 5px, transparent 5px 10px);
 }
 @utility hatch-dark {
-  background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 5px, transparent 5px 10px);
+  background: repeating-linear-gradient(-45deg, var(--rule) 0 5px, transparent 5px 10px);
 }
 @keyframes grow-x {
   from {
@@ -325,5 +373,86 @@ textarea.field {
   .anim-pop {
     animation: none;
     display: none;
+  }
+}
+
+/* card voando entre colunas */
+::view-transition-group(*) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+/* card 3D: inclina seguindo o mouse, com reflexo */
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty, 0));
+  transition: transform 450ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 200ms ease;
+  transform-style: preserve-3d;
+}
+.tilt.is-hover {
+  --ty: -4px;
+  transition: transform 120ms linear, box-shadow 300ms var(--ease-out), border-color 200ms ease;
+  box-shadow: var(--shadow);
+  border-color: var(--edge-hi);
+}
+.tilt .glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.09), transparent 45%);
+}
+[data-theme="light"] .tilt .glare {
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.85), transparent 45%);
+}
+.tilt.is-hover .glare {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  .tilt.is-hover {
+    transform: none;
+  }
+}
+
+/* letreiro do pátio */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
+@keyframes grow-y-k {
+  from {
+    transform: scaleY(0);
+  }
+}
+.grow-y {
+  transform-origin: bottom;
+  animation: grow-y-k 700ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grow-y {
+    animation: none;
   }
 }

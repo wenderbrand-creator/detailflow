@@ -80,13 +80,13 @@ export function DateTimePicker({ value, onChange, label, defaultOpen = false }: 
         aria-expanded={open}
         className={`lift flex h-12 w-full items-center gap-3 rounded-xl px-3.5 text-left transition-colors ${open ? "bg-raised-2 shadow-[inset_0_0_0_1.5px_var(--color-amber)]" : "bg-raised hover:bg-raised-2"}`}
       >
-        <CalendarDays size={18} className="text-amber" />
+        <CalendarDays size={18} className="text-gold" />
         <span className="flex-1">{texto}</span>
-        <span className="tnum font-display text-[18px] font-semibold">{hora}</span>
+        <span className="tnum text-[16px] font-semibold">{hora}</span>
       </button>
 
       {open && (
-        <div className="anim-rise absolute top-[calc(100%+8px)] left-0 z-50 w-full min-w-[300px] rounded-[24px] bg-[#1d1b19] p-4 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)] sm:w-[540px]">
+        <div className="anim-rise absolute top-[calc(100%+8px)] left-0 z-50 w-full min-w-[300px] rounded-[24px] border border-edge bg-surface p-4 shadow-[var(--shadow)] sm:w-[540px]">
           <div className="mb-3 flex flex-wrap gap-1.5">
             {[
               ["Hoje 18h", 0, "18:00"],
@@ -98,7 +98,7 @@ export function DateTimePicker({ value, onChange, label, defaultOpen = false }: 
                 key={l as string}
                 type="button"
                 onClick={() => atalho(d as number, h as string)}
-                className="lift h-8 rounded-full bg-white/[0.06] px-3 text-[12.5px] font-semibold text-[#e6e1d9] hover:bg-amber hover:text-amber-ink"
+                className="lift h-8 rounded-full bg-raised px-3 text-[12.5px] font-semibold text-muted hover:bg-amber hover:text-amber-ink"
               >
                 {l}
               </button>
@@ -111,18 +111,18 @@ export function DateTimePicker({ value, onChange, label, defaultOpen = false }: 
                 <button
                   type="button"
                   onClick={() => setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))}
-                  className="lift flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/10"
+                  className="lift flex h-9 w-9 items-center justify-center rounded-full bg-raised hover:bg-raised-2"
                   aria-label="Mês anterior"
                 >
                   <ChevronLeft size={17} />
                 </button>
-                <p className="font-display text-[20px] font-semibold capitalize italic">
-                  {MESES[view.getMonth()]} <span className="text-meta not-italic">{view.getFullYear()}</span>
+                <p className="text-[17px] font-semibold capitalize">
+                  {MESES[view.getMonth()]} <span className="text-meta">{view.getFullYear()}</span>
                 </p>
                 <button
                   type="button"
                   onClick={() => setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))}
-                  className="lift flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] hover:bg-white/10"
+                  className="lift flex h-9 w-9 items-center justify-center rounded-full bg-raised hover:bg-raised-2"
                   aria-label="Próximo mês"
                 >
                   <ChevronRight size={17} />
@@ -148,12 +148,12 @@ export function DateTimePicker({ value, onChange, label, defaultOpen = false }: 
                         on
                           ? "anim-pop bg-amber text-amber-ink"
                           : isHoje
-                            ? "bg-white/[0.06] text-ink shadow-[inset_0_0_0_1.5px_rgba(254,232,0,0.6)]"
+                            ? "bg-raised text-ink shadow-[inset_0_0_0_1.5px_rgba(254,232,0,0.7)]"
                             : fora
-                              ? "text-[#5c5852] hover:bg-white/[0.05]"
+                              ? "text-meta/50 hover:bg-raised"
                               : passado
-                                ? "text-[#7d786f] hover:bg-white/[0.05]"
-                                : "text-ink hover:bg-white/[0.08]"
+                                ? "text-meta hover:bg-raised"
+                                : "text-ink hover:bg-raised"
                       }`}
                       aria-pressed={on}
                       aria-label={d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
@@ -181,7 +181,7 @@ export function DateTimePicker({ value, onChange, label, defaultOpen = false }: 
                         setOpen(false);
                       }}
                       className={`tnum h-9 shrink-0 rounded-xl text-[14px] font-semibold transition-colors ${
-                        on ? "bg-amber text-amber-ink" : "bg-white/[0.04] text-[#d8d3cb] hover:bg-white/10"
+                        on ? "bg-amber text-amber-ink" : "bg-raised text-muted hover:bg-raised-2 hover:text-ink"
                       }`}
                     >
                       {h}

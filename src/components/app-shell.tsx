@@ -1,116 +1,156 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useLayoutEffect, useRef, useState } from "react";
-import { Bell, CalendarClock, LayoutGrid, LogOut, Plus, Tags } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CalendarClock, ChevronRight, LayoutGrid, LogOut, Moon, Plus, Sun, Tags } from "lucide-react";
 import { SHOP } from "@/lib/config";
 import { useAuth } from "./auth-gate";
 import { PitStopLogo } from "./brand";
 import { useRetornosCount } from "@/lib/use-retornos";
+import { useTheme } from "@/lib/use-theme";
 
-const NAV = [
-  { href: "/", label: "Pátio", icon: LayoutGrid },
-  { href: "/entrada/nova", label: "Nova entrada", icon: Plus },
-  { href: "/retornos", label: "Retornos", icon: CalendarClock, badge: true },
-  { href: "/servicos", label: "Serviços", icon: Tags },
+const GRUPOS = [
+  {
+    titulo: "Operação",
+    itens: [
+      { href: "/", label: "Pátio", icon: LayoutGrid, badge: false },
+      { href: "/entrada/nova", label: "Nova entrada", icon: Plus, badge: false },
+    ],
+  },
+  { titulo: "Clientes", itens: [{ href: "/retornos", label: "Retornos", icon: CalendarClock, badge: true }] },
+  { titulo: "Ajustes", itens: [{ href: "/servicos", label: "Serviços e preços", icon: Tags, badge: false }] },
 ];
+
+const TITULOS: Record<string, string> = { "/": "Pátio", "/retornos": "Retornos", "/servicos": "Serviços", "/entrada": "Entrada" };
+
+function saudacao() {
+  const h = new Date().getHours();
+  return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const { email, signOut } = useAuth();
   const retornos = useRetornosCount();
+  const { theme, setTheme } = useTheme();
+  const [menu, setMenu] = useState(false);
   const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href.replace("/nova", "")));
   const hideBottom = path.startsWith("/entrada");
   const inicial = (email[0] ?? "?").toUpperCase();
-
-  // pílula âmbar que desliza até a aba ativa
-  const navRef = useRef<HTMLElement>(null);
-  const [menu, setMenu] = useState(false);
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
-  useLayoutEffect(() => {
-    const el = navRef.current?.querySelector<HTMLElement>("[data-on='true']");
-    if (el) setPill({ x: el.offsetLeft, w: el.offsetWidth });
-    else setPill(null);
-  }, [path, retornos]);
+  const tituloAtual = TITULOS[Object.keys(TITULOS).find((k) => k !== "/" && path.startsWith(k)) ?? "/"];
 
   return (
-    <div className="min-h-dvh">
-      {/* Barra superior — desktop */}
-      <header className="mx-auto hidden h-[100px] max-w-[1860px] items-center gap-6 px-12 lg:flex">
-        <Link href="/" className="lift flex w-[300px] items-center gap-4" aria-label={`${SHOP.nome} · início`}>
-          <PitStopLogo height={52} />
-          <span className="h-9 w-px bg-white/10" />
-          <span className="text-[12px] leading-tight text-meta">
-            Painel
-            <br />
-            <span className="font-semibold text-muted">DetailFlow</span>
-          </span>
-        </Link>
-
-        <nav ref={navRef} className="relative mx-auto flex items-center gap-1 rounded-full bg-[#f3f2ee] p-1.5 text-[#15130f]">
-          {pill && (
-            <span
-              aria-hidden
-              className="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-amber transition-[transform,width] duration-[420ms] ease-[var(--ease-drawer)] motion-reduce:transition-none"
-              style={{ width: pill.w, transform: `translateX(${pill.x}px)` }}
-            />
-          )}
-          {NAV.map((n) => {
-            const on = active(n.href);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                data-on={on}
-                className={`press relative z-10 flex h-11 items-center gap-2 rounded-full px-6 text-[14.5px] font-semibold transition-colors duration-300 ${
-                  on ? "text-amber-ink" : "text-[#4a463f] hover:bg-black/5"
-                } ${on && !pill ? "bg-amber" : ""}`}
-              >
-                {on && <span className="h-1.5 w-1.5 rounded-full bg-amber-ink" />}
-                {n.label}
-                {n.badge && retornos > 0 && (
-                  <span className={`tnum rounded-full px-1.5 text-[12px] leading-5 ${on ? "bg-amber-ink/15" : "bg-[#15130f] text-white"}`}>
-                    {retornos}
-                  </span>
-                )}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="flex w-[300px] items-center justify-end gap-2.5">
-          <Link
-            href="/retornos"
-            className="pill-dark lift relative flex h-12 w-12 items-center justify-center rounded-full text-muted hover:text-ink"
-            aria-label={`${retornos} retornos para chamar`}
-          >
-            <Bell size={19} strokeWidth={1.7} />
-            {retornos > 0 && <span className="absolute top-3 right-3.5 h-2 w-2 rounded-full bg-amber"><span className="absolute inset-0 animate-ping rounded-full bg-amber/70 motion-reduce:hidden" /></span>}
+    <div className="min-h-dvh lg:pl-[272px]">
+      {/* Sidebar — desktop */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[272px] flex-col p-4 lg:flex">
+        <div className="card flex h-full flex-col p-3">
+          <Link href="/" className="lift flex items-center justify-center rounded-[16px] bg-[#0b0b0c] px-3 py-3.5" aria-label={`${SHOP.nome} · início`}>
+            <PitStopLogo height={58} />
           </Link>
-          <div className="relative">
-            <button
-              onClick={() => setMenu((m) => !m)}
-              aria-expanded={menu}
-              className="lift flex h-12 w-12 items-center justify-center rounded-full bg-amber text-[17px] font-bold text-amber-ink"
-              title={email}
-            >
-              {inicial}
-            </button>
-            {menu && (
-              <>
-                <button className="fixed inset-0 z-40 cursor-default" onClick={() => setMenu(false)} aria-label="Fechar menu" />
-                <div className="anim-rise absolute top-[calc(100%+10px)] right-0 z-50 w-[260px] rounded-[22px] bg-[#1d1b19] p-2 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)]">
-                  <p className="truncate px-3 pt-2 pb-3 text-[13px] text-meta">{email}</p>
-                  <button
-                    onClick={signOut}
-                    className="flex h-11 w-full items-center gap-2.5 rounded-2xl px-3 text-[14px] font-semibold hover:bg-white/[0.06]"
-                  >
-                    <LogOut size={17} className="text-muted" /> Sair da conta
-                  </button>
-                </div>
-              </>
-            )}
+
+          <div className="px-3 pt-6 pb-2">
+            <p className="text-[22px] leading-tight font-semibold tracking-[-0.02em]">{saudacao()}</p>
+            <p className="mt-0.5 text-[13px] text-meta first-letter:uppercase">
+              {new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
+            </p>
           </div>
+
+          <nav className="mt-3 flex flex-col gap-5">
+            {GRUPOS.map((g) => (
+              <div key={g.titulo}>
+                <p className="px-3 pb-1.5 text-[12px] text-meta">{g.titulo}</p>
+                <div className="flex flex-col gap-1">
+                  {g.itens.map((n) => {
+                    const on = active(n.href);
+                    return (
+                      <Link
+                        key={n.href}
+                        href={n.href}
+                        className={`relative flex h-11 items-center gap-3 rounded-[14px] px-3 text-[14.5px] font-medium transition-[background-color,color,box-shadow,transform] duration-300 ease-[var(--ease-out)] ${
+                          on
+                            ? "bg-ink text-bg shadow-[0_8px_30px_-8px_rgba(255,255,255,0.3)]"
+                            : "text-muted hover:translate-x-0.5 hover:bg-raised hover:text-ink"
+                        }`}
+                      >
+                        <n.icon size={18} strokeWidth={1.8} />
+                        <span className="flex-1">{n.label}</span>
+                        {n.badge && retornos > 0 ? (
+                          <span className={`tnum rounded-full px-2 text-[12px] leading-5 font-semibold ${on ? "bg-amber text-amber-ink" : "bg-amber-soft text-gold"}`}>
+                            {retornos}
+                          </span>
+                        ) : (
+                          on && <ChevronRight size={16} className="opacity-60" />
+                        )}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </nav>
+
+          <div className="mt-auto flex flex-col gap-2">
+            <div className="grid grid-cols-2 gap-1 rounded-[14px] bg-raised p-1" role="radiogroup" aria-label="Tema">
+              {(
+                [
+                  ["dark", "Escuro", Moon],
+                  ["light", "Claro", Sun],
+                ] as const
+              ).map(([t, l, Icon]) => (
+                <button
+                  key={t}
+                  role="radio"
+                  aria-checked={theme === t}
+                  onClick={() => setTheme(t)}
+                  className={`flex h-9 items-center justify-center gap-1.5 rounded-[11px] text-[13px] font-medium transition-[background-color,color,box-shadow] duration-300 ${
+                    theme === t ? "bg-surface text-ink shadow-[0_2px_8px_rgba(0,0,0,0.2)]" : "text-meta hover:text-ink"
+                  }`}
+                >
+                  <Icon size={15} /> {l}
+                </button>
+              ))}
+            </div>
+
+            <div className="relative">
+              <button
+                onClick={() => setMenu((m) => !m)}
+                aria-expanded={menu}
+                className="flex w-full items-center gap-3 rounded-[14px] p-2 text-left transition-colors hover:bg-raised"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber text-[15px] font-bold text-amber-ink">{inicial}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13.5px] font-medium">{email}</span>
+                  <span className="block text-[12px] text-meta">Equipe {SHOP.curto}</span>
+                </span>
+              </button>
+              {menu && (
+                <>
+                  <button className="fixed inset-0 z-40 cursor-default" onClick={() => setMenu(false)} aria-label="Fechar menu" />
+                  <div className="anim-rise absolute bottom-[calc(100%+8px)] left-0 z-50 w-full rounded-[18px] border border-edge bg-surface p-1.5 shadow-[var(--shadow)]">
+                    <button onClick={signOut} className="flex h-11 w-full items-center gap-2.5 rounded-[12px] px-3 text-[14px] font-medium hover:bg-raised">
+                      <LogOut size={17} className="text-muted" /> Sair da conta
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      {/* Barra de topo — desktop */}
+      <header className="sticky top-0 z-20 hidden h-[76px] items-center gap-4 bg-bg/80 px-8 backdrop-blur-xl lg:flex">
+        <p className="text-[14px] text-meta">
+          {SHOP.curto} <span className="mx-1.5 opacity-50">/</span>
+          <span className="font-medium text-ink">{tituloAtual}</span>
+        </p>
+        <div className="ml-auto flex items-center gap-3">
+          <Relogio />
+          {!path.startsWith("/entrada") && (
+            <Link href="/entrada/nova" className="shine lift glow flex h-11 items-center gap-2 rounded-full bg-amber px-5 text-[14px] font-semibold text-amber-ink">
+              <Plus size={18} strokeWidth={2.4} /> Nova entrada
+            </Link>
+          )}
         </div>
       </header>
 
@@ -122,11 +162,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="grid h-[68px] grid-cols-4 items-center border-t border-rule px-2">
             <BottomItem href="/" label="Pátio" icon={LayoutGrid} on={active("/")} />
             <div className="flex justify-center">
-              <Link
-                href="/entrada/nova"
-                aria-label="Nova entrada"
-                className="press flex h-12 w-[64px] items-center justify-center rounded-full bg-amber text-amber-ink"
-              >
+              <Link href="/entrada/nova" aria-label="Nova entrada" className="press flex h-12 w-[64px] items-center justify-center rounded-full bg-amber text-amber-ink">
                 <Plus size={24} strokeWidth={2.4} />
               </Link>
             </div>
@@ -139,19 +175,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-function BottomItem({
-  href,
-  label,
-  icon: Icon,
-  on,
-  badge,
-}: {
-  href: string;
-  label: string;
-  icon: typeof LayoutGrid;
-  on: boolean;
-  badge?: number;
-}) {
+function Relogio() {
+  const [agora, setAgora] = useState<string | null>(null);
+  useEffect(() => {
+    const tick = () => setAgora(new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }));
+    tick();
+    const id = setInterval(tick, 15_000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <span className="pill-dark flex h-11 items-center gap-2.5 rounded-full px-4 text-[13.5px]">
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inset-0 animate-ping rounded-full bg-ok/70 motion-reduce:hidden" />
+        <span className="relative h-2 w-2 rounded-full bg-ok" />
+      </span>
+      <span className="text-meta">Ao vivo</span>
+      <span className="tnum font-semibold">{agora ?? "--:--"}</span>
+    </span>
+  );
+}
+
+function BottomItem({ href, label, icon: Icon, on, badge }: { href: string; label: string; icon: typeof LayoutGrid; on: boolean; badge?: number }) {
   return (
     <Link href={href} className={`press relative flex flex-col items-center gap-1 py-1 ${on ? "text-ink" : "text-meta"}`}>
       <Icon size={21} strokeWidth={on ? 2 : 1.7} />

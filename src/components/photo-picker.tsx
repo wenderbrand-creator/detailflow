@@ -63,7 +63,7 @@ export function PhotoPicker({ fotos, setFotos }: { fotos: FotoItem[]; setFotos: 
           onClick={() => camera.current?.click()}
           className="press flex h-14 items-center justify-center gap-2 rounded-2xl bg-raised font-semibold hover:bg-raised-2"
         >
-          <Camera size={20} className="text-amber" /> Tirar foto
+          <Camera size={20} className="text-gold" /> Tirar foto
         </button>
         <button
           type="button"

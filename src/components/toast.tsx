@@ -29,7 +29,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={t.id}
             className={`anim-rise pointer-events-auto flex w-full max-w-[420px] items-center gap-3 rounded-2xl px-4 py-3 text-[14px] shadow-[0_8px_30px_rgba(0,0,0,0.5)] ${
-              t.tone === "error" ? "bg-late-soft text-[#ffd9d2]" : "bg-raised-2 text-ink"
+              t.tone === "error" ? "bg-late-soft text-late" : "bg-raised-2 text-ink"
             }`}
           >
             <span className="flex-1">{t.text}</span>
@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     t.action!.onClick();
                     dismiss(t.id);
                   }}
-                  className="press -my-1 shrink-0 rounded-full px-3 py-1.5 font-semibold text-amber"
+                  className="press -my-1 shrink-0 rounded-full px-3 py-1.5 font-semibold text-gold"
                 >
                   {t.action.label}
                 </a>
@@ -53,7 +53,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     t.action!.onClick();
                     dismiss(t.id);
                   }}
-                  className="press -my-1 shrink-0 rounded-full px-3 py-1.5 font-semibold text-amber"
+                  className="press -my-1 shrink-0 rounded-full px-3 py-1.5 font-semibold text-gold"
                 >
                   {t.action.label}
                 </button>

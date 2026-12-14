@@ -329,11 +329,11 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
   return (
     <div className="min-h-dvh pb-[calc(108px+env(safe-area-inset-bottom))] lg:pb-0">
       <header className="safe-t sticky top-0 z-30 bg-bg/95 lg:static lg:bg-transparent">
-        <div className="mx-auto flex h-14 max-w-[720px] items-center gap-2 px-2 lg:h-28 lg:max-w-[1860px] lg:gap-4 lg:px-12">
+        <div className="mx-auto flex h-14 max-w-[720px] items-center gap-2 px-2 lg:h-20 lg:max-w-none lg:gap-3 lg:px-8">
           <Link href="/" className="press flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-ink" aria-label="Voltar ao pátio">
             <ArrowLeft size={22} />
           </Link>
-          <h1 className="flex-1 text-[18px] font-semibold lg:font-display lg:text-[64px] lg:leading-none lg:font-semibold lg:tracking-[-0.01em] lg:uppercase lg:italic">{titulo}</h1>
+          <h1 className="flex-1 text-[18px] font-semibold lg:text-[40px] lg:leading-none lg:tracking-[-0.035em]">{titulo}</h1>
           {osOriginal && <span className="tnum pr-2 text-[13px] text-meta">OS nº {osOriginal.numero}</span>}
         </div>
       </header>
@@ -343,10 +343,10 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
           <Loader2 className="animate-spin text-meta" />
         </div>
       ) : (
-        <div className="mx-auto max-w-[720px] px-4 lg:grid lg:max-w-[1860px] lg:grid-cols-[minmax(0,1fr)_460px] lg:items-start lg:gap-5 lg:px-12 lg:pb-12">
+        <div className="mx-auto max-w-[720px] px-4 lg:grid lg:max-w-none lg:grid-cols-[minmax(0,1fr)_420px] lg:items-start lg:gap-5 lg:px-8 lg:pb-10">
           <div className="min-w-0">
           {!editId && (
-            <div className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-surface p-1 lg:mt-0 lg:mb-4 lg:w-[360px] lg:bg-[#f3f2ee]" role="tablist">
+            <div className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-surface p-1 lg:mt-0 lg:mb-4 lg:w-[360px] lg:bg-raised" role="tablist">
               {(
                 [
                   ["entrada", "Carro chegou"],
@@ -358,7 +358,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                   role="tab"
                   aria-selected={modo === m}
                   onClick={() => setModo(m)}
-                  className={`press h-10 rounded-full text-[14px] font-semibold transition-colors ${modo === m ? "bg-raised-2 text-ink lg:bg-amber lg:text-amber-ink" : "text-meta lg:text-[#5a554d]"}`}
+                  className={`press h-10 rounded-full text-[14px] font-semibold transition-colors ${modo === m ? "bg-raised-2 text-ink lg:bg-surface lg:shadow-[0_2px_10px_rgba(0,0,0,0.2)]" : "text-meta"}`}
                 >
                   {l}
                 </button>
@@ -422,7 +422,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
           </Section>
 
           {/* Serviços */}
-          <Section title="Serviços" aside={<span className="tnum text-[15px] font-semibold text-amber">{brl(total)}</span>}>
+          <Section title="Serviços" aside={<span className="tnum text-[15px] font-semibold text-gold">{brl(total)}</span>}>
             {catStatus === "loading" ? (
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
                 {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
@@ -434,7 +434,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
                 {catStatus === "erro"
                   ? "Não consegui carregar os serviços. Confira a internet e recarregue a página."
                   : "Nenhum serviço disponível. Se você acabou de entrar, saia e entre de novo; senão, cadastre os serviços na aba Serviços."}{" "}
-                <Link href="/servicos" className="font-semibold text-amber">
+                <Link href="/servicos" className="font-semibold text-gold">
                   Abrir Serviços
                 </Link>
               </div>
@@ -548,7 +548,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
             </>
           )}
 
-          {erro && <p className="anim-rise mt-6 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2] lg:hidden">{erro}</p>}
+          {erro && <p className="anim-rise mt-6 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-late lg:hidden">{erro}</p>}
           </div>
           <Resumo
             placa={placa}
@@ -578,7 +578,7 @@ export default function EntradaPage({ params }: { params: Promise<{ id: string }
               {mostrarVistoria && fotos.length ? ` · ${fotos.length} fotos` : ""}
               {mostrarVistoria && !sigEmpty ? " · assinado" : ""}
             </p>
-            <p className="tnum text-[20px] leading-tight font-semibold text-amber">{brl(total)}</p>
+            <p className="tnum text-[20px] leading-tight font-semibold text-gold">{brl(total)}</p>
           </div>
           <button
             onClick={salvar}
@@ -646,7 +646,7 @@ function Sucesso({ os, agendado }: { os: OrdemServico; agendado: boolean }) {
         <Plate placa={v.placa} size="md" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[14px] text-muted">{os.servicos_lista.map((s) => s.nome).join(", ")}</p>
-          <p className="tnum text-[18px] font-semibold text-amber">{brl(os.valor_total)}</p>
+          <p className="tnum text-[18px] font-semibold text-gold">{brl(os.valor_total)}</p>
         </div>
       </div>
 
@@ -752,8 +752,8 @@ function Resumo({
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-[13px] text-meta">Total</p>
-              <p className="tnum font-display text-[52px] leading-none font-semibold tracking-[-0.01em] text-amber">
-                <span className="mr-1 text-[0.45em] text-amber/60">R$</span>
+              <p className="tnum text-[44px] leading-none font-semibold tracking-[-0.04em]">
+                <span className="mr-1 text-[0.45em] text-meta">R$</span>
                 {total.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
               </p>
             </div>
@@ -764,11 +764,11 @@ function Resumo({
               </div>
             )}
           </div>
-          {erro && <p className="anim-rise mt-4 rounded-2xl bg-late-soft px-4 py-3 text-[13px] text-[#ffd9d2]">{erro}</p>}
+          {erro && <p className="anim-rise mt-4 rounded-2xl bg-late-soft px-4 py-3 text-[13px] text-late">{erro}</p>}
           <button
             onClick={onSave}
             disabled={disabled}
-            className="shine lift mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-amber text-[15px] font-bold text-amber-ink disabled:opacity-70"
+            className="shine lift glow mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-full bg-amber text-[15px] font-bold text-amber-ink disabled:opacity-70"
           >
             {saving ? (
               <>

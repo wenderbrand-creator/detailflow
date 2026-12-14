@@ -47,10 +47,10 @@ export default function ServicosPage() {
   const sujo = rows?.some((r) => r.dirty);
 
   return (
-    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-28 lg:max-w-[1300px] lg:px-12 lg:pt-2">
+    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-28 lg:max-w-[1200px] lg:mx-0 lg:px-8 lg:pt-2">
       <div className="flex items-end gap-3">
         <div className="flex-1">
-          <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:font-display lg:text-[92px] lg:leading-[0.85] lg:font-semibold lg:tracking-[-0.01em] lg:uppercase lg:italic">Serviços</h1>
+          <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:text-[40px] lg:leading-none lg:tracking-[-0.035em]">Serviços e preços</h1>
           <p className="mt-1 text-[14px] text-muted lg:mt-3 lg:text-[15px]">Aparecem na nova entrada e somam sozinhos. O prazo de retorno alimenta a aba Retornos.</p>
         </div>
       </div>

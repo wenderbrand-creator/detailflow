@@ -30,8 +30,8 @@ export default function RetornosPage() {
   }
 
   return (
-    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-8 lg:max-w-[1860px] lg:px-12 lg:pt-2 lg:pb-12">
-      <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:font-display lg:text-[92px] lg:leading-[0.85] lg:font-semibold lg:tracking-[-0.01em] lg:uppercase lg:italic">Retornos</h1>
+    <div className="safe-t mx-auto max-w-[860px] px-4 pt-4 pb-8 lg:max-w-none lg:px-8 lg:pt-2 lg:pb-10">
+      <h1 className="text-[24px] leading-tight font-semibold tracking-[-0.02em] lg:text-[40px] lg:leading-none lg:tracking-[-0.035em]">Retornos</h1>
       <p className="mt-1 text-[14px] text-muted">
         Clientes de vitrificação, higienização e PPF com manutenção vencendo nos próximos {JANELA_PROXIMOS} dias.
       </p>
@@ -45,7 +45,7 @@ export default function RetornosPage() {
           ].map(([l, n, c]) => (
             <div key={l as string}>
               <p className={`text-[14px] ${c || "text-muted"}`}>{l}</p>
-              <p className={`tnum font-display mt-2 text-[64px] leading-none font-medium ${c}`}>
+              <p className={`tnum mt-3 text-[44px] leading-none font-semibold tracking-[-0.04em] ${c}`}>
                 {n}
                 <span className="ml-2 text-[0.35em] text-meta">{n === 1 ? "cliente" : "clientes"}</span>
               </p>
@@ -61,7 +61,7 @@ export default function RetornosPage() {
         </p>
       )}
 
-      {error && <p className="mt-4 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2]">{error}</p>}
+      {error && <p className="mt-4 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-late">{error}</p>}
 
       {data === null ? (
         <div className="mt-6 flex flex-col gap-2">
@@ -125,7 +125,7 @@ function Grupo({
                 </p>
                 <p className="mt-0.5 truncate text-[13px] text-meta">
                   {servico} em {fmtDate(r.os.data_entrega ?? r.os.data_entrada)} · {r.os.dias_retorno_manutencao} dias ·{" "}
-                  <span className={r.faltam < 0 && !quiet ? "text-late" : r.faltam <= 1 && !quiet ? "text-amber" : ""}>{quando}</span>
+                  <span className={r.faltam < 0 && !quiet ? "text-late" : r.faltam <= 1 && !quiet ? "text-gold" : ""}>{quando}</span>
                 </p>
               </div>
               {quiet ? (
@@ -138,7 +138,7 @@ function Grupo({
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => onCall(r)}
-                  className="lift flex h-11 shrink-0 items-center gap-2 rounded-full bg-raised px-4 text-[14px] font-semibold hover:bg-[#1aa851] hover:text-white [&>svg]:hover:text-white"
+                  className="lift flex h-11 shrink-0 items-center gap-2 rounded-full bg-raised px-4 text-[14px] font-semibold hover:bg-wa hover:text-white [&>svg]:hover:text-white"
                 >
                   <WhatsAppIcon size={18} className="text-wa" />
                   <span className="hidden sm:inline">Chamar</span>

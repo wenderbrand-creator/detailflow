@@ -55,11 +55,11 @@ export default function LoginPage() {
   return (
     <div className="safe-t flex min-h-dvh flex-col px-5 py-8 sm:items-center sm:justify-center lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-stretch lg:gap-0 lg:p-6">
       <div className="panel-glass relative hidden flex-col justify-between overflow-hidden p-12 lg:flex">
-        <PitStopLogo height={120} />
+        <span className="inline-flex rounded-[20px] bg-[#0b0b0c] p-4"><PitStopLogo height={110} /></span>
         <div>
-          <p className="font-display text-[96px] leading-[0.85] font-semibold uppercase italic">
+          <p className="text-[72px] leading-[0.95] font-semibold tracking-[-0.045em]"> 
             Do pátio
-            <br />à <span className="text-amber">entrega.</span>
+            <br />à <span className="text-gold">entrega.</span>
           </p>
           <p className="mt-5 max-w-[440px] text-[16px] text-muted">Vistoria com fotos e assinatura, carros andando no quadro e o cliente avisado no WhatsApp.</p>
         </div>
@@ -67,11 +67,11 @@ export default function LoginPage() {
       </div>
       <div className="w-full max-w-[380px] lg:mx-auto lg:flex lg:flex-col lg:justify-center">
         <div className="lg:hidden">
-          <PitStopLogo height={64} />
+          <span className="inline-flex rounded-[16px] bg-[#0b0b0c] p-3"><PitStopLogo height={56} /></span>
         </div>
         <div className="mt-14 sm:mt-10 lg:mt-0">
           <Plate placa="PIT5T0P" size="lg" />
-          <h1 className="mt-6 text-[26px] leading-tight font-semibold tracking-[-0.02em] lg:font-display lg:text-[44px] lg:uppercase lg:italic">
+          <h1 className="mt-6 text-[26px] leading-tight font-semibold tracking-[-0.02em] lg:text-[36px] lg:tracking-[-0.035em]">
             {mode === "entrar" ? "Entrar no pátio" : "Primeiro acesso"}
           </h1>
           <p className="mt-1.5 text-muted">
@@ -108,7 +108,7 @@ export default function LoginPage() {
           </label>
 
           {msg && (
-            <p className={`anim-rise rounded-xl px-3.5 py-2.5 text-[14px] ${msg.tone === "error" ? "bg-late-soft text-[#ffd9d2]" : "bg-raised text-ink"}`}>
+            <p className={`anim-rise rounded-xl px-3.5 py-2.5 text-[14px] ${msg.tone === "error" ? "bg-late-soft text-late" : "bg-raised text-ink"}`}>
               {msg.text}
             </p>
           )}

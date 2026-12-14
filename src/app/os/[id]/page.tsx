@@ -66,7 +66,7 @@ export default async function OsPublicaPage({ params }: { params: Promise<{ id: 
   return (
     <div className="safe-t mx-auto max-w-[640px] px-5 pt-6 pb-14">
       <header className="flex items-center justify-between gap-3">
-        <PitStopLogo height={56} />
+        <span className="inline-flex rounded-[16px] bg-[#0b0b0c] p-3"><PitStopLogo height={52} /></span>
         <p className="text-right text-[12px] leading-tight text-meta">
           Vistoria digital
           <br />
@@ -117,7 +117,7 @@ export default async function OsPublicaPage({ params }: { params: Promise<{ id: 
           ))}
           <li className="flex justify-between py-3 text-[17px] font-semibold">
             <span>Total</span>
-            <span className="tnum text-amber">{brl(os.valor_total)}</span>
+            <span className="tnum text-gold">{brl(os.valor_total)}</span>
           </li>
         </ul>
       </section>

@@ -27,7 +27,7 @@ export function OsCard({
     <article
       draggable={!!onDragStart}
       onDragStart={onDragStart}
-      className="anim-card group rounded-2xl bg-surface p-3.5 transition-colors lg:cursor-grab lg:hover:bg-[#1c1a18] lg:active:cursor-grabbing"
+      className="anim-card group rounded-2xl bg-surface p-3.5 transition-colors lg:cursor-grab lg:hover:bg-raised lg:active:cursor-grabbing"
     >
       <button onClick={onOpen} className="block w-full text-left" aria-label={`Abrir OS ${os.numero}`}>
         <div className="flex items-center gap-3">
@@ -43,7 +43,7 @@ export function OsCard({
 
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {os.servicos_lista.map((s) => (
-            <li key={s.id + s.nome} className="rounded-full bg-raised-2 px-2.5 py-[3px] text-[12px] leading-[18px] text-[#dcd7d0]">
+            <li key={s.id + s.nome} className="rounded-full bg-raised-2 px-2.5 py-[3px] text-[12px] leading-[18px] text-muted">
               {s.nome}
             </li>
           ))}
@@ -52,7 +52,7 @@ export function OsCard({
 
       <div className="mt-3.5 flex items-center gap-2">
         <div className="min-w-0 flex-1">
-          <p className="tnum text-[16px] leading-tight font-semibold text-amber">{brlShort(os.valor_total)}</p>
+          <p className="tnum text-[16px] leading-tight font-semibold text-gold">{brlShort(os.valor_total)}</p>
           {quando && (
             <p className={`mt-0.5 flex items-center gap-1 text-[12px] ${late ? "text-late" : "text-meta"}`}>
               <Clock size={12} />
@@ -76,7 +76,7 @@ export function OsCard({
           className="press flex h-10 shrink-0 items-center gap-1 rounded-full bg-raised pr-2.5 pl-3.5 text-[13px] font-semibold hover:bg-raised-2"
         >
           {stage?.acao}
-          <ChevronRight size={16} strokeWidth={2.2} className="text-amber" />
+          <ChevronRight size={16} strokeWidth={2.2} className="text-gold" />
         </button>
       </div>
     </article>

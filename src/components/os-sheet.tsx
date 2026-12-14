@@ -95,7 +95,7 @@ export function OsSheet({
               onClick={() => onMove("entregue")}
               className="press mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-raised font-semibold hover:bg-raised-2"
             >
-              <Check size={18} className="text-amber" /> Carro entregue ao cliente
+              <Check size={18} className="text-gold" /> Carro entregue ao cliente
             </button>
           )}
 
@@ -143,7 +143,7 @@ export function OsSheet({
               ))}
               <li className="flex justify-between py-3 text-[16px] font-semibold">
                 <span>Total</span>
-                <span className="tnum text-amber">{brl(os.valor_total)}</span>
+                <span className="tnum text-gold">{brl(os.valor_total)}</span>
               </li>
             </ul>
             <dl className="grid grid-cols-2 gap-3 text-[14px]">
@@ -166,7 +166,7 @@ export function OsSheet({
           <section className="mt-6">
             <div className="flex items-baseline justify-between">
               <h3 className="text-[13px] text-meta">Vistoria de entrada</h3>
-              <Link href={`/entrada/${os.id}`} className="text-[14px] font-semibold text-amber">
+              <Link href={`/entrada/${os.id}`} className="text-[14px] font-semibold text-gold">
                 {semVistoria ? "Fazer vistoria" : "Editar"}
               </Link>
             </div>

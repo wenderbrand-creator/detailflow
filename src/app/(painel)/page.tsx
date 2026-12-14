@@ -16,7 +16,7 @@ import { DesktopPatio } from "@/components/desktop-patio";
 export default function PatioPage() {
   const router = useRouter();
   const toast = useToast();
-  const { items, error, thumbs, move } = useBoard();
+  const { items, error, thumbs, semana, move } = useBoard();
   const [openId, setOpenId] = useState<string | null>(null);
   const [tab, setTab] = useState(0);
   const [q, setQ] = useState("");
@@ -119,8 +119,8 @@ export default function PatioPage() {
   return (
     <>
     <div className="hidden lg:block">
-      {error && <p className="mx-10 mb-4 rounded-2xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2]">Não consegui carregar o pátio: {error}</p>}
-      <DesktopPatio items={items} thumbs={thumbs} onOpen={setOpenId} onAdvance={advance} onMove={doMove} />
+      {error && <p className="mx-8 mb-4 rounded-2xl bg-late-soft px-4 py-3 text-[14px] text-late">Não consegui carregar o pátio: {error}</p>}
+      <DesktopPatio items={items} thumbs={thumbs} semana={semana} onOpen={setOpenId} onAdvance={advance} onMove={doMove} />
     </div>
     <div className="flex min-h-dvh flex-col lg:hidden">
       {/* Cabeçalho */}
@@ -172,7 +172,7 @@ export default function PatioPage() {
       </header>
 
       {error && (
-        <p className="mx-4 mt-4 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-[#ffd9d2] lg:mx-7">
+        <p className="mx-4 mt-4 rounded-xl bg-late-soft px-4 py-3 text-[14px] text-late lg:mx-7">
           Não consegui carregar o pátio: {error}
         </p>
       )}
@@ -188,7 +188,7 @@ export default function PatioPage() {
             }`}
           >
             {s.curto}
-            <span className={`tnum text-[12px] font-semibold ${tab === i ? "text-bg/60" : s.id === "pronto" && byStage.pronto.length ? "text-amber" : "text-meta"}`}>
+            <span className={`tnum text-[12px] font-semibold ${tab === i ? "text-bg/60" : s.id === "pronto" && byStage.pronto.length ? "text-gold" : "text-meta"}`}>
               {items ? byStage[s.id].length : "–"}
             </span>
           </button>
@@ -219,14 +219,14 @@ export default function PatioPage() {
                 if (os && os.status !== s.id) doMove(os, s.id);
               }}
               className={`w-full shrink-0 snap-start px-4 pt-1 pb-6 lg:flex lg:min-h-0 lg:flex-col lg:rounded-[20px] lg:px-2.5 lg:pt-3 lg:pb-2.5 lg:transition-colors ${
-                dragOver === s.id ? "lg:bg-raised" : "lg:bg-[#121110]"
+                dragOver === s.id ? "lg:bg-raised" : "lg:bg-raised/50"
               }`}
             >
               <div className="hidden items-baseline gap-2 px-1.5 pb-3 lg:flex">
                 <h2 className="text-[15px] font-semibold">
                   <span className="text-meta">{i + 1}.</span> {s.titulo}
                 </h2>
-                <span className={`tnum text-[13px] font-semibold ${s.id === "pronto" && list.length ? "text-amber" : "text-meta"}`}>
+                <span className={`tnum text-[13px] font-semibold ${s.id === "pronto" && list.length ? "text-gold" : "text-meta"}`}>
                   {items ? list.length : ""}
                 </span>
               </div>
